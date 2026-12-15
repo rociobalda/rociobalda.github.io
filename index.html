@@ -444,7 +444,7 @@ const apply=()=>{const S=site;
   if(Array.isArray(S.servicios))$('#svc').innerHTML=S.servicios.map((x,i)=>`<li><span class="mono soft">${pad(i+1)}</span><span>${esc(x.nombre)}</span><span class="mono">${esc(x.etiqueta)}</span></li>`).join('');
   if(Array.isArray(S.herramientas))$('#tools').innerHTML=S.herramientas.map(x=>`<li class="box">${esc(x)}</li>`).join('');
   const D=Array.isArray(S.disciplinas)?S.disciplinas:[];
-  $('#cells').innerHTML=D.map((x,i)=>`<button type="button" class="cell" data-c="${esc(x.categoria)}" data-cur="Ver"><span class="hd"><h3>${esc(x.titulo)}</h3><span class="mono soft">${pad(i+1)}</span></span><span class="im"><img src="${esc(src(x.imagen))}" alt=""></span><span class="mono soft">${esc(x.descripcion)}</span></button>`).join('');
+  $('#cells').innerHTML=D.map((x,i)=>`<button type="button" class="cell" data-c="${esc(x.categoria)}" data-p="${esc(x.proyecto)}" data-cur="Ver"><span class="hd"><h3>${esc(x.titulo)}</h3><span class="mono soft">${pad(i+1)}</span></span><span class="im"><img src="${esc(src(x.imagen))}" alt=""></span><span class="mono soft">${esc(x.descripcion)}</span></button>`).join('');
   $('#st-d').textContent=pad(D.length);
   setT('#enf',S.enfoque);setT('#ct-t',S.contacto_titulo);
   if(S.whatsapp)WA=String(S.whatsapp).replace(/\D/g,'');
@@ -497,9 +497,10 @@ const build=()=>{
   $('#ticks').innerHTML='<i></i>'.repeat(works.length);
   active=-1;place();
 };
-/* a discipline cell opens the first project of its category; Anterior/Siguiente then stay in that category */
+/* a discipline cell opens its chosen project (or the first of its category); Anterior/Siguiente then stay in that category */
 $('#cells').addEventListener('click',e=>{const c=e.target.closest('.cell');if(!c)return;const k=c.dataset.c||'Todos';
-  let i=works.findIndex(w=>w.c===k);if(i<0)openP(0,'Todos');else openP(i,k)});
+  const t=(c.dataset.p||'').trim().toLowerCase();let i=t?works.findIndex(w=>w.t.trim().toLowerCase()===t):-1;
+  if(i<0)i=works.findIndex(w=>w.c===k);if(i<0)openP(0,'Todos');else openP(i,works[i].c===k?k:'Todos')});
 
 /* about: words rise in */
 const animAbout=()=>{const h=$('#ab-t'),c=h.querySelector('.caret');let i=0;

@@ -39,25 +39,29 @@
       "titulo": "Branding e identidad",
       "descripcion": "Logotipos, paletas y sistemas visuales para marcas, museos y comercios.",
       "imagen": "img/p0_cover_v3.jpg",
-      "categoria": "Branding"
+      "categoria": "Branding",
+      "proyecto": "Rebranding MNAD"
     },
     {
       "titulo": "Diseño editorial",
       "descripcion": "Revistas y fanzines que ordenan una historia en páginas.",
       "imagen": "img/p1_cover.jpg",
-      "categoria": "Editorial"
+      "categoria": "Editorial",
+      "proyecto": "Revista Pintando Futuros"
     },
     {
       "titulo": "Afiches e ilustración",
       "descripcion": "Piezas tipográficas e ilustradas con una idea fuerte.",
       "imagen": "img/p6_cover.jpg",
-      "categoria": "Afiches"
+      "categoria": "Afiches",
+      "proyecto": "Demoliendo Hoteles"
     },
     {
       "titulo": "Material corporativo",
       "descripcion": "Tarjetas, carteles, key visuals y piezas para redes sociales.",
       "imagen": "img/p2_cover.jpg",
-      "categoria": "Branding"
+      "categoria": "Branding",
+      "proyecto": "Stopello Propiedades"
     }
   ],
   "enfoque": "Cada pieza parte de una idea clara, una forma precisa y un detalle que se recuerda.",
