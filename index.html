@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio de diseño gráfico</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="claude:search" content="Portfolio de diseño gráfico de estilo suizo y minimalista, sobre blanco con grilla de cuatro columnas, tipografía sans y etiquetas monoespaciadas, y el rojo como único acento. Abre con una carga que muestra los datos de la diseñadora; los proyectos de branding, editorial y afiches se recorren en una pila 3D que avanza con el scroll, hay celdas de disciplinas, un rastro de etiquetas que sigue al cursor, un índice filtrable con vista previa, un disco de teléfono antiguo para dejar el número de contacto y un footer rojo con el apellido gigante. Cada proyecto abre una ficha con sus imágenes y GIFs en vertical, pegados uno debajo de otro.">
+<meta name="claude:search" content="Portfolio de diseño gráfico de estilo suizo y minimalista, sobre blanco con grilla de cuatro columnas, tipografía sans y etiquetas monoespaciadas, y el rojo como único acento. Abre con una carga que muestra los datos de la diseñadora; los proyectos de branding, editorial y afiches se recorren en una pila 3D que avanza con el scroll, hay celdas de disciplinas, un rastro de etiquetas que sigue al cursor, un disco de teléfono antiguo para dejar el número de contacto y un footer rojo con el apellido gigante. Cada proyecto abre una ficha con sus imágenes y GIFs en vertical, pegados uno debajo de otro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -148,24 +148,6 @@ body.ready .ul{background-size:100% .11em}
 .chip.k{background:var(--ink);color:#fff}.chip.r{background:var(--red);color:#fff}.chip.w{background:#fff;border:1px solid var(--ink)}.chip.g{background:var(--cell)}
 @keyframes fade{0%,55%{opacity:1}100%{opacity:0}}
 
-/* index */
-#trabajos{padding-top:120px;padding-bottom:120px;border-top:1px solid var(--line)}
-.ih{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:28px}
-.ih sup{font-size:var(--xs);font-family:var(--mono);color:var(--red);letter-spacing:0;vertical-align:top;margin-left:6px}
-.cats{display:flex;flex-wrap:wrap}
-.cats button .box{border-right-width:0}
-.cats button:last-child .box{border-right-width:1px}
-.cats button[aria-pressed=true] .box{background:var(--ink);color:#fff;border-color:var(--ink)}
-.index{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.index li{border-bottom:1px solid var(--line)}
-.index li.off{display:none}
-.index button{width:100%;display:grid;grid-template-columns:4rem 1fr 12rem 6rem;align-items:center;gap:var(--gut);min-height:68px;text-align:left;padding:0 6px;transition:background .2s}
-.index b{font-weight:400;font-size:var(--l);letter-spacing:-.025em;line-height:1.1}
-.index button:hover{background:var(--cell)}
-.index button:hover .n{color:var(--red)}
-.index .y{text-align:right}
-#pv{position:fixed;left:0;top:0;width:260px;aspect-ratio:808/632;object-fit:cover;pointer-events:none;opacity:0;z-index:30;transition:opacity .2s}
-
 /* contact */
 #contacto{position:relative;min-height:100vh;display:grid;grid-template-rows:auto 1fr;padding-top:90px;padding-bottom:40px;border-top:1px solid var(--line);overflow:hidden}
 #contacto .tt{text-align:center}
@@ -285,7 +267,7 @@ body.ready .ul{background-size:100% .11em}
   <a href="#inicio" class="name hit"><i></i><span id="n-name">Rocío Baldassarre</span></a>
   <span class="clock mono"><span class="box" data-clock></span></span>
   <nav class="nav mono" aria-label="Secciones">
-    <a href="#trabajos" class="hit"><span class="box">Trabajos</span></a>
+    <a href="#inicio" class="hit"><span class="box">Trabajos</span></a>
     <a href="#sobre-mi" class="hit"><span class="box">Sobre mí</span></a>
     <a href="#contacto" class="hit"><span class="box">Contacto</span></a>
   </nav>
@@ -349,13 +331,6 @@ body.ready .ul{background-size:100% .11em}
   </div>
 </section>
 
-<section id="trabajos" class="wrap">
-  <div class="ih">
-    <h2 class="xl">Índice<sup id="cnt"></sup></h2>
-    <div class="cats mono" id="cats" role="group" aria-label="Filtrar por categoría"></div>
-  </div>
-  <ul class="index" id="idx"></ul>
-</section>
 
 <section id="contacto" class="wrap">
   <p class="tt mono">Tic-tac. <span class="red" id="ct-t">Hablemos.</span></p>
@@ -388,7 +363,7 @@ body.ready .ul{background-size:100% .11em}
 
 <footer class="foot wrap">
   <div class="g4 mono">
-    <div><a href="#inicio">Inicio</a><a href="#trabajos">Trabajos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></div>
+    <div><a href="#inicio">Inicio</a><a href="#inicio">Trabajos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></div>
     <div><span>Diseño gráfico</span><span>Buenos Aires, Argentina</span><span data-clock></span></div>
     <div><a href="https://www.linkedin.com/in/rocio-baldassarre/" data-link="linkedin">↘ LinkedIn</a><a href="https://www.behance.net/rociobaldass" data-link="behance">↘ Behance</a></div>
     <div style="text-align:right">© 2026<br>Todos los derechos reservados</div>
@@ -396,7 +371,6 @@ body.ready .ul{background-size:100% .11em}
   <div class="big" aria-hidden="true" id="f-big">Baldassarre</div>
 </footer>
 
-<img id="pv" alt="">
 <div id="cur" aria-hidden="true"><i class="mono"><span></span></i></div>
 
 <div id="proj" role="dialog" aria-modal="true" aria-labelledby="p-title">
@@ -477,7 +451,7 @@ const apply=()=>{const S=site;
   for(const k of ['linkedin','behance'])if(/^https:\/\//.test(S[k]||''))document.querySelectorAll(`[data-link="${k}"]`).forEach(a=>a.href=S[k]);
 };
 
-let works=[], cat='Todos', scope='Todos', cur=-1;
+let works=[], scope='Todos', cur=-1;
 const yr=w=>(w.y||'').split(' ').pop();
 
 /* stack */
@@ -522,24 +496,10 @@ const build=()=>{
   cards=[...deck.children];
   $('#ticks').innerHTML='<i></i>'.repeat(works.length);
   active=-1;place();
-  const cats=['Todos',...new Set(works.map(w=>w.c).filter(Boolean))];
-  if(!cats.includes(cat))cat='Todos';
-  $('#cats').innerHTML=cats.map(c=>`<button type="button" class="hit" data-c="${esc(c)}" aria-pressed="${c===cat}"><span class="box">${esc(c)}</span></button>`).join('');
-  $('#idx').innerHTML=works.map((w,i)=>`<li data-c="${esc(w.c)}"><button type="button" data-cur="Ver" data-i="${i}"><span class="n mono soft">${pad(i+1)}</span><b>${esc(w.t)}</b><span class="ic mono">${esc(w.c)}</span><span class="y mono soft">${esc(yr(w))}</span></button></li>`).join('');
-  filter();
 };
-const filter=()=>{
-  document.querySelectorAll('#idx li').forEach(el=>el.classList.toggle('off',cat!=='Todos'&&el.dataset.c!==cat));
-  $('#cnt').textContent=pad(works.filter(w=>cat==='Todos'||w.c===cat).length);
-  document.querySelectorAll('#cats button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===cat));
-};
-$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;filter()});
-$('#cells').addEventListener('click',e=>{const c=e.target.closest('.cell');if(!c)return;if(c.dataset.c)cat=c.dataset.c;filter();$('#trabajos').scrollIntoView({behavior:still?'auto':'smooth'})});
-const pv=$('#pv');
-$('#idx').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openP(+b.dataset.i,cat)});
-$('#idx').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(!b||e.pointerType!=='mouse')return;pv.src=works[+b.dataset.i].cover;pv.style.opacity=1});
-$('#idx').addEventListener('pointerleave',()=>pv.style.opacity=0);
-$('#idx').addEventListener('pointermove',e=>{pv.style.transform=`translate(${Math.min(e.clientX+28,innerWidth-280)}px,${e.clientY-100}px)`});
+/* a discipline cell opens the first project of its category; Anterior/Siguiente then stay in that category */
+$('#cells').addEventListener('click',e=>{const c=e.target.closest('.cell');if(!c)return;const k=c.dataset.c||'Todos';
+  let i=works.findIndex(w=>w.c===k);if(i<0)openP(0,'Todos');else openP(i,k)});
 
 /* about: words rise in */
 const animAbout=()=>{const h=$('#ab-t'),c=h.querySelector('.caret');let i=0;
@@ -584,7 +544,6 @@ const vis=()=>works.map((w,i)=>i).filter(i=>scope==='Todos'||works[i].c===scope)
 const openP=(i,sc)=>{
   const w=works[i];if(!w)return;cur=i;if(sc)scope=sc;
   if(!P.classList.contains('open')){lastFocus=document.activeElement;P.classList.add('open');document.body.classList.add('lock')}
-  pv.style.opacity=0;
   const v=vis();$('#p-n').textContent=`Proyecto ${pad(Math.max(1,v.indexOf(i)+1))} / ${pad(v.length)}`;
   $('#p-cat').textContent=w.c||'Proyecto';$('#p-cat').hidden=false;
   $('#p-year').textContent=w.y||'';

@@ -58,7 +58,7 @@ content:
           - { name: titulo, label: Título, type: string }
           - { name: descripcion, label: Descripción, type: text }
           - { name: imagen, label: Imagen, type: image }
-          - { name: categoria, label: Categoría que filtra en el índice, type: string }
+          - { name: categoria, label: Categoría (al tocar la celda abre esos proyectos), type: string }
       - { name: enfoque, label: Frase de la sección Enfoque, type: text }
       - { name: contacto_titulo, label: "Contacto: título en rojo", type: string }
       - { name: whatsapp, label: "WhatsApp (con 549, ej. 5491124686955)", type: string }
