@@ -6,27 +6,9 @@
   "frase_subrayada": "marcas, publicaciones y afiches",
   "frase_final": "desde Buenos Aires.",
   "sobre_titulo": "Diseño con estrategia, no solo estética",
-  "sobre_texto": "Estudio Diseño Gráfico y hace más de tres años creo marcas, piezas editoriales y campañas. Cada proyecto",
+  "sobre_texto": "Estudio Diseño Gráfico y trabajo con marcas, instituciones y comercios. Cada proyecto",
   "sobre_destacado": "tiene que verse bien y funcionar.",
   "anios_experiencia": "3",
-  "servicios": [
-    {
-      "nombre": "Branding y material corporativo",
-      "etiqueta": "Identidad"
-    },
-    {
-      "nombre": "Key visuals para campañas de retail",
-      "etiqueta": "Campañas"
-    },
-    {
-      "nombre": "Diseño editorial",
-      "etiqueta": "Publicaciones"
-    },
-    {
-      "nombre": "Piezas para redes sociales",
-      "etiqueta": "Digital"
-    }
-  ],
   "herramientas": [
     "Illustrator",
     "Photoshop",
@@ -37,15 +19,15 @@
   "disciplinas": [
     {
       "titulo": "Branding e identidad",
-      "descripcion": "Logotipos, paletas y sistemas visuales para marcas, museos y comercios.",
-      "imagen": "img/p0_cover_v3.jpg",
+      "descripcion": "Logotipos, paletas y sistemas visuales completos.",
+      "imagen": "img/w0_18.jpg",
       "categoria": "Branding",
       "proyecto": "Rebranding MNAD"
     },
     {
       "titulo": "Diseño editorial",
       "descripcion": "Revistas y fanzines que ordenan una historia en páginas.",
-      "imagen": "img/p1_cover.jpg",
+      "imagen": "img/w1_1.jpg",
       "categoria": "Editorial",
       "proyecto": "Revista Pintando Futuros"
     },
@@ -59,12 +41,12 @@
     {
       "titulo": "Material corporativo",
       "descripcion": "Tarjetas, carteles, key visuals y piezas para redes sociales.",
-      "imagen": "img/p2_cover.jpg",
+      "imagen": "img/w2_4.jpg",
       "categoria": "Branding",
       "proyecto": "Stopello Propiedades"
     }
   ],
-  "enfoque": "Cada pieza parte de una idea clara, una forma precisa y un detalle que se recuerda.",
+  "enfoque": "Una idea clara, una forma precisa y un detalle que se recuerda.",
   "contacto_titulo": "Hablemos.",
   "whatsapp": "5491124686955",
   "linkedin": "https://www.linkedin.com/in/rocio-baldassarre/",

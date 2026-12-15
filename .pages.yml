@@ -42,13 +42,6 @@ content:
       - { name: sobre_texto, label: "Sobre mí: texto", type: text }
       - { name: sobre_destacado, label: "Sobre mí: final en rojo", type: string }
       - { name: anios_experiencia, label: Años de experiencia, type: string }
-      - name: servicios
-        label: Servicios
-        type: object
-        list: true
-        fields:
-          - { name: nombre, label: Servicio, type: string }
-          - { name: etiqueta, label: Etiqueta, type: string }
       - { name: herramientas, label: Herramientas, type: string, list: true }
       - name: disciplinas
         label: Disciplinas (celdas grises)

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio de diseño gráfico</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="claude:search" content="Portfolio de diseño gráfico de estilo suizo y minimalista, sobre blanco con grilla de cuatro columnas, tipografía sans y etiquetas monoespaciadas, y el rojo como único acento. Abre con una carga que muestra los datos de la diseñadora; los proyectos de branding, editorial y afiches se recorren en una pila 3D que avanza con el scroll, hay celdas de disciplinas, un rastro de etiquetas que sigue al cursor, un disco de teléfono antiguo para dejar el número de contacto y un footer rojo con el apellido gigante. Cada proyecto abre una ficha con sus imágenes y GIFs en vertical, pegados uno debajo de otro.">
+<meta name="claude:search" content="Portfolio de diseño gráfico de estilo suizo y minimalista, sobre blanco con grilla de cuatro columnas, tipografía sans y etiquetas monoespaciadas, y el rojo como único acento. Abre con una carga que muestra los datos de la diseñadora; los proyectos de branding, editorial y afiches se recorren en una pila 3D que avanza con el scroll, hay celdas de disciplinas, un rastro de etiquetas que sigue al cursor, un disco de teléfono antiguo para dejar el número por WhatsApp y un footer rojo con el apellido gigante. Cada proyecto abre una ficha con sus imágenes y GIFs en vertical, pegados uno debajo de otro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -125,9 +125,6 @@ body.ready .ul{background-size:100% .11em}
 .stats div+div{border-left:1px solid var(--line);padding-left:12px}
 .stats b{font-weight:500;font-size:clamp(40px,4.6vw,72px);line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .stats b sup{font-size:.4em;color:var(--red);vertical-align:top;margin-left:.04em}
-.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.svc li{display:grid;grid-template-columns:3rem 1fr auto;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:var(--m)}
-.svc li span:last-child{color:var(--soft)}
 .tools{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 
 /* disciplines */
@@ -150,7 +147,7 @@ body.ready .ul{background-size:100% .11em}
 
 /* contact */
 #contacto{position:relative;min-height:100vh;display:grid;grid-template-rows:auto 1fr;padding-top:90px;padding-bottom:40px;border-top:1px solid var(--line);overflow:hidden}
-#contacto .tt{text-align:center}
+#contacto .tt{display:grid;justify-items:center;gap:14px;text-align:center}
 .dialw{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(20px,4vw,60px);padding:50px 0}
 .dial{--D:min(84vw,400px);position:relative;width:var(--D);aspect-ratio:1;border-radius:50%;background:var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .plate{position:absolute;inset:0;border-radius:50%}
@@ -238,7 +235,7 @@ body.ready .ul{background-size:100% .11em}
   #pct{grid-column:1/5;justify-self:start;margin-top:12px}
   #intro .row .hide{display:none}
 }
-@media(max-width:520px){.svc li{grid-template-columns:2.2rem 1fr}.svc li span:last-child{display:none}.cells{grid-template-columns:1fr}#intro .row{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cells{grid-template-columns:1fr}#intro .row{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -258,7 +255,7 @@ body.ready .ul{background-size:100% .11em}
   </div>
   <div class="bar"><i id="ibar"></i></div>
   <div class="ifoot mono">
-    <span class="soft">Branding · Editorial · Afiches · Redes sociales</span>
+    <span class="soft">Cargando portfolio</span>
     <button type="button" id="skip" class="hit">Saltar →</button>
   </div>
 </div>
@@ -269,7 +266,6 @@ body.ready .ul{background-size:100% .11em}
   <nav class="nav mono" aria-label="Secciones">
     <a href="#inicio" class="hit"><span class="box">Trabajos</span></a>
     <a href="#sobre-mi" class="hit"><span class="box">Sobre mí</span></a>
-    <a href="#contacto" class="hit"><span class="box">Contacto</span></a>
   </nav>
   <a href="#contacto" class="cta hit mono"><span class="tag">↘ Escribime</span></a>
 </header>
@@ -301,7 +297,7 @@ body.ready .ul{background-size:100% .11em}
 
 <section class="about g4 wrap" id="sobre-mi">
   <div class="lft">
-    <div class="hd mono"><span class="tag">Sobre mí</span><span>RB — 2026</span></div>
+    <div class="hd mono"><span class="tag">Sobre mí</span></div>
     <h2 class="xl" id="ab-t" aria-label="Diseño con estrategia, no solo estética.">Diseño con estrategia, no solo estética<span class="caret" aria-hidden="true"></span></h2>
   </div>
   <div class="rgt">
@@ -311,12 +307,6 @@ body.ready .ul{background-size:100% .11em}
       <div><b id="st-n">07</b><span class="mono soft">Proyectos publicados</span></div>
       <div><b id="st-d">04</b><span class="mono soft">Disciplinas</span></div>
     </div>
-    <ul class="svc" id="svc">
-      <li><span class="mono soft">01</span><span>Branding y material corporativo</span><span class="mono">Identidad</span></li>
-      <li><span class="mono soft">02</span><span>Key visuals para campañas de retail</span><span class="mono">Campañas</span></li>
-      <li><span class="mono soft">03</span><span>Diseño editorial</span><span class="mono">Publicaciones</span></li>
-      <li><span class="mono soft">04</span><span>Piezas para redes sociales</span><span class="mono">Digital</span></li>
-    </ul>
     <ul class="tools mono" id="tools"><li class="box">Illustrator</li><li class="box">Photoshop</li><li class="box">InDesign</li><li class="box">Figma</li><li class="box">After Effects</li></ul>
   </div>
 </section>
@@ -333,14 +323,13 @@ body.ready .ul{background-size:100% .11em}
 
 
 <section id="contacto" class="wrap">
-  <p class="tt mono">Tic-tac. <span class="red" id="ct-t">Hablemos.</span></p>
+  <div class="tt"><span class="mono"><span class="tag red">Contacto</span></span><p class="l">Tic-tac. <span class="red" id="ct-t">Hablemos.</span></p></div>
   <div class="dialw">
-    <div class="lf mono"><span><span data-clock></span><br><span class="soft">Buenos Aires</span></span>
-      <span class="soft">Girá el disco o escribí<br>tu número y te escribo<br>por WhatsApp.</span></div>
+    <div class="lf mono"><span class="soft">Dejame tu número<br>y te escribo<br>por WhatsApp.</span></div>
     <div class="dial" id="dial" role="group" aria-label="Disco para marcar tu número">
       <span class="ring" aria-hidden="true"></span>
       <div class="plate" id="plate"></div>
-      <div class="core mono"><span>Marcá<br>tu número</span></div>
+      <div class="core mono"><span>Marcá</span></div>
       <span class="stop" aria-hidden="true"></span>
     </div>
     <form class="phone" id="phone" novalidate>
@@ -352,10 +341,6 @@ body.ready .ul{background-size:100% .11em}
         <button type="submit" class="hit send"><span class="box">Enviar por WhatsApp ↗</span></button>
       </div>
       <span class="mono soft" id="ph-st" role="status"></span>
-      <div class="bt mono">
-        <a href="https://www.linkedin.com/in/rocio-baldassarre/" data-link="linkedin" class="hit"><span class="box">LinkedIn ↗</span></a>
-        <a href="https://www.behance.net/rociobaldass" data-link="behance" class="hit"><span class="box">Behance ↗</span></a>
-      </div>
     </form>
   </div>
 </section>
@@ -363,10 +348,10 @@ body.ready .ul{background-size:100% .11em}
 
 <footer class="foot wrap">
   <div class="g4 mono">
-    <div><a href="#inicio">Inicio</a><a href="#inicio">Trabajos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></div>
-    <div><span>Diseño gráfico</span><span>Buenos Aires, Argentina</span><span data-clock></span></div>
+    <div><a href="#inicio">Trabajos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></div>
+    <div><span>Diseño gráfico</span><span>Buenos Aires, Argentina</span></div>
     <div><a href="https://www.linkedin.com/in/rocio-baldassarre/" data-link="linkedin">↘ LinkedIn</a><a href="https://www.behance.net/rociobaldass" data-link="behance">↘ Behance</a></div>
-    <div style="text-align:right">© 2026<br>Todos los derechos reservados</div>
+    <div style="text-align:right">© 2026<br><a href="#inicio">Volver arriba ↑</a></div>
   </div>
   <div class="big" aria-hidden="true" id="f-big">Baldassarre</div>
 </footer>
@@ -441,7 +426,6 @@ const apply=()=>{const S=site;
   if(S.sobre_titulo){const h=$('#ab-t'),c=h.querySelector('.caret');h.textContent=S.sobre_titulo;h.append(c);h.setAttribute('aria-label',S.sobre_titulo+'.')}
   if(S.sobre_texto){const l=$('#ab-lead');l.textContent=S.sobre_texto+' ';if(S.sobre_destacado){const e=document.createElement('em');e.textContent=S.sobre_destacado;l.append(e)}}
   setT('#st-y',S.anios_experiencia);
-  if(Array.isArray(S.servicios))$('#svc').innerHTML=S.servicios.map((x,i)=>`<li><span class="mono soft">${pad(i+1)}</span><span>${esc(x.nombre)}</span><span class="mono">${esc(x.etiqueta)}</span></li>`).join('');
   if(Array.isArray(S.herramientas))$('#tools').innerHTML=S.herramientas.map(x=>`<li class="box">${esc(x)}</li>`).join('');
   const D=Array.isArray(S.disciplinas)?S.disciplinas:[];
   $('#cells').innerHTML=D.map((x,i)=>`<button type="button" class="cell" data-c="${esc(x.categoria)}" data-p="${esc(x.proyecto)}" data-cur="Ver"><span class="hd"><h3>${esc(x.titulo)}</h3><span class="mono soft">${pad(i+1)}</span></span><span class="im"><img src="${esc(src(x.imagen))}" alt=""></span><span class="mono soft">${esc(x.descripcion)}</span></button>`).join('');
