@@ -74,7 +74,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 #intro .ifoot{position:relative;display:flex;justify-content:space-between;align-items:center}
 
 /* stack of projects */
-#inicio{position:relative;height:calc(var(--n,7)*52vh + 100vh)}
+#inicio{position:relative;height:calc(var(--n,7)*26vh + 100vh)}
 .pin{cursor:pointer;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1400px;perspective-origin:50% 45%}
 .deck{--cw:min(44vw,620px,calc((100svh - 250px)*1.28));position:absolute;left:50%;top:53%;width:var(--cw);aspect-ratio:808/632;margin-left:calc(var(--cw)/-2);transform:translateY(-50%);transform-style:preserve-3d}
 .deck .c{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform,opacity;cursor:pointer;background:var(--cell)}
@@ -96,6 +96,9 @@ body.ready .ul{background-size:100% .11em}
 .now .ctl button .box{min-width:44px;text-align:center}
 .now .ctl button:first-child .box{border-right-width:0}
 .now .ctl button:hover .box{background:var(--ink);color:#fff;border-color:var(--ink)}
+.now .skip{margin-left:6px;white-space:nowrap}
+@media(max-width:520px){.now .skip .lg,.now .num{display:none}}
+.now .skip:hover .box{background:var(--ink);color:#fff;border-color:var(--ink)}
 .now .num{margin-right:14px;font-variant-numeric:tabular-nums}
 .ticks{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:4px}
 .ticks i{width:14px;height:2px;background:var(--line);transition:background .3s,width .3s}
@@ -166,6 +169,9 @@ body.ready .ul{background-size:100% .11em}
 .phone .send:hover .box{background:var(--ink);border-color:var(--ink)}
 .phone .bt .box{padding:8px 12px}
 #ph-st{min-height:1.4em}
+.phone .alt{display:flex;gap:6px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+.phone .alt .box{padding:8px 12px;text-transform:none}
+#ct-cv .box{text-transform:uppercase}
 .dialw .lf{display:grid;gap:16px;align-content:center}
 .phone a:hover .box{background:var(--ink);color:#fff;border-color:var(--ink)}
 
@@ -188,6 +194,10 @@ body.ready .ul{background-size:100% .11em}
 .phead h2::after{content:".";color:var(--red)}
 .phead .meta{display:grid;gap:8px;align-content:start}
 .phead .desc{grid-column:3/5;display:grid;gap:14px}
+.phead .more{display:grid;gap:14px}
+.phead .more:empty{display:none}
+.phead .more div{display:grid;gap:4px;padding-top:12px;border-top:1px solid var(--line)}
+.phead .more p{white-space:pre-line}
 .phead .acts{display:flex;gap:6px;flex-wrap:wrap}
 .phead .acts a:hover .box{background:var(--ink);color:#fff;border-color:var(--ink)}
 .del .box{color:var(--red)}
@@ -290,6 +300,7 @@ body.ready .ul{background-size:100% .11em}
         <span class="num" id="s-num"></span>
         <button type="button" id="s-prev" class="hit" aria-label="Proyecto anterior"><span class="box">↑</span></button>
         <button type="button" id="s-next" class="hit" aria-label="Proyecto siguiente"><span class="box">↓</span></button>
+        <a href="#sobre-mi" class="hit skip"><span class="box">Saltar<span class="lg"> proyectos</span> ↓</span></a>
       </div>
     </div>
   </div>
@@ -341,6 +352,7 @@ body.ready .ul{background-size:100% .11em}
         <button type="submit" class="hit send"><span class="box">Enviar por WhatsApp ↗</span></button>
       </div>
       <span class="mono soft" id="ph-st" role="status"></span>
+      <div class="alt mono" id="ct-alt" hidden><a id="ct-mail" class="hit" hidden><span class="box"></span></a><a id="ct-cv" class="hit" download hidden><span class="box">Descargar CV ↓</span></a></div>
     </form>
   </div>
 </section>
@@ -349,7 +361,7 @@ body.ready .ul{background-size:100% .11em}
 <footer class="foot wrap">
   <div class="g4 mono">
     <div><a href="#inicio">Trabajos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></div>
-    <div><span>Diseño gráfico</span><span>Buenos Aires, Argentina</span></div>
+    <div><span>Diseño gráfico</span><span>Buenos Aires, Argentina</span><a id="f-mail" hidden></a></div>
     <div><a href="https://www.linkedin.com/in/rocio-baldassarre/" data-link="linkedin">↘ LinkedIn</a><a href="https://www.behance.net/rociobaldass" data-link="behance">↘ Behance</a></div>
     <div style="text-align:right">© 2026<br><a href="#inicio">Volver arriba ↑</a></div>
   </div>
@@ -369,7 +381,7 @@ body.ready .ul{background-size:100% .11em}
     <h2 id="p-title" class="xl"></h2>
     <div class="meta mono"><span><span class="tag red" id="p-cat"></span></span><span id="p-year" class="soft"></span></div>
     <div class="meta mono soft" id="p-dl"></div>
-    <div class="desc"><p id="p-desc"></p>
+    <div class="desc"><p id="p-desc"></p><div class="more" id="p-more"></div>
       <div class="acts mono"><a id="p-link" href="#" class="hit"><span class="box">Ver en Behance ↗</span></a></div>
     </div>
   </div>
@@ -386,7 +398,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover)').matches&&!still;
 const pad=n=>String(n).padStart(2,'0');
 /* where the dial sends a number (set from content/sitio.json) */
-let WA='5491124686955';const MAIL='';
+let WA='5491124686955',MAIL='rociobaldassarre3@gmail.com';
 
 /* Buenos Aires clock */
 const fmt=new Intl.DateTimeFormat('es-AR',{timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',minute:'2-digit',hour12:false});
@@ -432,6 +444,12 @@ const apply=()=>{const S=site;
   $('#st-d').textContent=pad(D.length);
   setT('#enf',S.enfoque);setT('#ct-t',S.contacto_titulo);
   if(S.whatsapp)WA=String(S.whatsapp).replace(/\D/g,'');
+  if(typeof S.email==='string')MAIL=S.email.trim();
+  const mailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(MAIL),cv=src(S.cv||'');
+  for(const a of [$('#ct-mail'),$('#f-mail')]){a.hidden=!mailOk;if(mailOk)a.href='mailto:'+MAIL}
+  if(mailOk){$('#ct-mail .box').textContent='Escribime a '+MAIL;$('#f-mail').textContent=MAIL}
+  $('#ct-cv').hidden=!cv;if(cv)$('#ct-cv').href=cv;
+  $('#ct-alt').hidden=!(mailOk||cv);
   for(const k of ['linkedin','behance'])if(/^https:\/\//.test(S[k]||''))document.querySelectorAll(`[data-link="${k}"]`).forEach(a=>a.href=S[k]);
 };
 
@@ -533,6 +551,7 @@ const openP=(i,sc)=>{
   $('#p-cat').textContent=w.c||'Proyecto';$('#p-cat').hidden=false;
   $('#p-year').textContent=w.y||'';
   $('#p-desc').textContent=w.d||'';
+  $('#p-more').innerHTML=[['Desafío',w.ds],['Idea',w.id],['Resultado',w.rs]].filter(x=>x[1]).map(([k,v])=>`<div><span class="mono soft">${k}</span><p>${esc(v)}</p></div>`).join('');
   $('#p-dl').innerHTML=[w.f,w.to].filter(Boolean).map(esc).join('<br>');
   $('#p-title').textContent=w.t;
   const ok=/^https:\/\//.test(w.u||'');$('#p-link').hidden=!ok;if(ok)$('#p-link').href=w.u;
@@ -551,7 +570,7 @@ addEventListener('keydown',e=>{if(!P.classList.contains('open'))return;
 
 (async()=>{
   try{site=await load('content/sitio.json')}catch{}
-  try{base=((await load('content/proyectos.json')).proyectos||[]).map(x=>({t:x.titulo||'Sin título',c:x.categoria||'',y:x.fecha||'',d:x.descripcion||'',f:x.disciplinas||'',to:x.herramientas||'',
+  try{base=((await load('content/proyectos.json')).proyectos||[]).map(x=>({t:x.titulo||'Sin título',c:x.categoria||'',y:x.fecha||'',d:x.descripcion||'',ds:(x.desafio||'').trim(),id:(x.idea||'').trim(),rs:(x.resultado||'').trim(),f:x.disciplinas||'',to:x.herramientas||'',
     u:x.link||'',cover:src(x.portada||(x.imagenes||[])[0]),imgs:(x.imagenes||[]).map(src).filter(Boolean)})).filter(w=>w.cover)}catch{}
   apply();animAbout();build();
 })();

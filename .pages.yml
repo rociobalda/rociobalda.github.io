@@ -2,7 +2,7 @@
 media:
   input: img
   output: img
-  extensions: [jpg, jpeg, png, gif, webp, svg]
+  extensions: [jpg, jpeg, png, gif, webp, svg, pdf]
 
 content:
   - name: proyectos
@@ -21,7 +21,10 @@ content:
           - { name: fecha, label: Fecha (ej. Julio 2025), type: string }
           - { name: portada, label: Portada, type: image }
           - { name: imagenes, label: Imágenes y GIFs del proyecto (en orden), type: image, list: true }
-          - { name: descripcion, label: Descripción, type: text }
+          - { name: descripcion, label: Descripción (resumen corto), type: text }
+          - { name: desafio, label: "Desafío (opcional: qué había que resolver)", type: text }
+          - { name: idea, label: "Idea (opcional: cómo lo resolviste)", type: text }
+          - { name: resultado, label: "Resultado (opcional: qué se logró)", type: text }
           - { name: disciplinas, label: Disciplinas, type: string }
           - { name: herramientas, label: Herramientas, type: string }
           - { name: link, label: Link externo (Behance, opcional), type: string }
@@ -55,6 +58,8 @@ content:
           - { name: proyecto, label: Proyecto que abre (título exacto del proyecto), type: string }
       - { name: enfoque, label: Frase de la sección Enfoque, type: text }
       - { name: contacto_titulo, label: "Contacto: título en rojo", type: string }
+      - { name: email, label: Email de contacto, type: string }
+      - { name: cv, label: CV en PDF (opcional), type: file }
       - { name: whatsapp, label: "WhatsApp (con 549, ej. 5491124686955)", type: string }
       - { name: linkedin, label: Link de LinkedIn, type: string }
       - { name: behance, label: Link de Behance, type: string }
