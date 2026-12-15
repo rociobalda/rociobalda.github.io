@@ -1,0 +1,66 @@
+# Panel de edición (Pages CMS): https://app.pagescms.org
+media:
+  input: img
+  output: img
+  extensions: [jpg, jpeg, png, gif, webp, svg]
+
+content:
+  - name: proyectos
+    label: Proyectos
+    type: file
+    path: content/proyectos.json
+    format: json
+    fields:
+      - name: proyectos
+        label: Proyectos (el primero de la lista aparece primero en la web)
+        type: object
+        list: true
+        fields:
+          - { name: titulo, label: Título, type: string, required: true }
+          - { name: categoria, label: Categoría (Branding, Editorial, Afiches…), type: string }
+          - { name: fecha, label: Fecha (ej. Julio 2025), type: string }
+          - { name: portada, label: Portada, type: image }
+          - { name: imagenes, label: Imágenes y GIFs del proyecto (en orden), type: image, list: true }
+          - { name: descripcion, label: Descripción, type: text }
+          - { name: disciplinas, label: Disciplinas, type: string }
+          - { name: herramientas, label: Herramientas, type: string }
+          - { name: link, label: Link externo (Behance, opcional), type: string }
+
+  - name: sitio
+    label: Textos del sitio
+    type: file
+    path: content/sitio.json
+    format: json
+    fields:
+      - { name: nombre, label: Tu nombre, type: string }
+      - { name: ciudad, label: Ciudad, type: string }
+      - { name: etiqueta_inicio, label: "Inicio: etiqueta roja", type: string }
+      - { name: frase_inicio, label: "Inicio: comienzo de la frase", type: string }
+      - { name: frase_subrayada, label: "Inicio: parte subrayada en rojo", type: string }
+      - { name: frase_final, label: "Inicio: final de la frase", type: string }
+      - { name: sobre_titulo, label: "Sobre mí: frase grande del bloque rojo", type: string }
+      - { name: sobre_texto, label: "Sobre mí: texto", type: text }
+      - { name: sobre_destacado, label: "Sobre mí: final en rojo", type: string }
+      - { name: anios_experiencia, label: Años de experiencia, type: string }
+      - name: servicios
+        label: Servicios
+        type: object
+        list: true
+        fields:
+          - { name: nombre, label: Servicio, type: string }
+          - { name: etiqueta, label: Etiqueta, type: string }
+      - { name: herramientas, label: Herramientas, type: string, list: true }
+      - name: disciplinas
+        label: Disciplinas (celdas grises)
+        type: object
+        list: true
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: descripcion, label: Descripción, type: text }
+          - { name: imagen, label: Imagen, type: image }
+          - { name: categoria, label: Categoría que filtra en el índice, type: string }
+      - { name: enfoque, label: Frase de la sección Enfoque, type: text }
+      - { name: contacto_titulo, label: "Contacto: título en rojo", type: string }
+      - { name: whatsapp, label: "WhatsApp (con 549, ej. 5491124686955)", type: string }
+      - { name: linkedin, label: Link de LinkedIn, type: string }
+      - { name: behance, label: Link de Behance, type: string }
