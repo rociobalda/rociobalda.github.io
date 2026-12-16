@@ -87,11 +87,10 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 body.ready .hero-t .ln{opacity:1;transform:none}
 body.ready .ul{background-size:100% .11em}
 @media(prefers-reduced-motion:reduce){.hero-t .ln{opacity:1;transform:none}.ul{background-size:100% .11em}}
-.now{position:absolute;left:var(--gut);right:var(--gut);bottom:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
-.now h2{margin-top:6px;max-width:40vw}
-#s-open{margin-top:6px}
-#s-open .box{background:var(--ink);color:#fff;border-color:var(--ink);transition:background .2s}
-.pin:hover #s-open .box{background:var(--red);border-color:var(--red)}
+.now{position:absolute;left:var(--gut);right:var(--gut);bottom:18px;display:flex;align-items:center;justify-content:flex-end;gap:24px}
+.now .lab{display:flex;align-items:baseline;gap:12px;text-align:right;max-width:40vw;background:#fff;padding:7px 12px}
+.now .lab .t{font:500 var(--s)/1.2 var(--sans);letter-spacing:0;transition:color .2s}
+.pin:hover .now .lab .t{color:var(--red)}
 .now .ctl{display:flex;align-items:center;gap:0}
 .now .ctl button .box{min-width:44px;text-align:center}
 .now .ctl button:first-child .box{border-right-width:0}
@@ -227,7 +226,8 @@ body.ready .ul{background-size:100% .11em}
   .now{background:#fff;padding-top:10px;bottom:0;padding-bottom:14px}
   .hl .l{font-size:22px}
   .scroll,.ticks{display:none}
-  .now h2{max-width:none;font-size:20px}
+  .now{justify-content:space-between;flex-wrap:wrap;row-gap:10px}
+  .now .lab{max-width:none;width:100%;justify-content:space-between;text-align:left;padding:0}
   .about .lft,.about .rgt{grid-column:1/5}
   .cells{grid-template-columns:1fr 1fr}
   .cell{min-height:300px}
@@ -291,11 +291,7 @@ body.ready .ul{background-size:100% .11em}
     <div class="deck" id="deck"></div>
     <div class="ticks" id="ticks" aria-hidden="true"></div>
     <div class="now">
-      <div>
-        <span class="mono soft" id="s-meta"></span>
-        <h2 class="l" id="s-title"></h2>
-        <button type="button" id="s-open" class="hit mono"><span class="box">Ver proyecto →</span></button>
-      </div>
+      <button type="button" class="lab" id="s-open"><span class="t" id="s-title"></span><span class="mono soft" id="s-meta"></span></button>
       <div class="ctl mono">
         <span class="num" id="s-num"></span>
         <button type="button" id="s-prev" class="hit" aria-label="Proyecto anterior"><span class="box">↑</span></button>
@@ -334,7 +330,7 @@ body.ready .ul{background-size:100% .11em}
 
 
 <section id="contacto" class="wrap">
-  <div class="tt"><span class="mono"><span class="tag red">Contacto</span></span><p class="l">Tic-tac. <span class="red" id="ct-t">Hablemos.</span></p></div>
+  <div class="tt"><span class="mono"><span class="tag red">Contacto</span></span><p class="l">¿Tenés un proyecto en mente? <span class="red" id="ct-t">Hablemos.</span></p></div>
   <div class="dialw">
     <div class="lf mono"><span class="soft">Dejame tu número<br>y te escribo<br>por WhatsApp.</span></div>
     <div class="dial" id="dial" role="group" aria-label="Disco para marcar tu número">
