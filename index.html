@@ -438,10 +438,13 @@ const apply=()=>{const S=site;
   if(S.sobre_titulo){const h=$('#ab-t'),c=h.querySelector('.caret');h.textContent=S.sobre_titulo;h.append(c);h.setAttribute('aria-label',S.sobre_titulo+'.')}
   if(S.sobre_texto){const l=$('#ab-lead');l.textContent=S.sobre_texto+' ';if(S.sobre_destacado){const e=document.createElement('em');e.textContent=S.sobre_destacado;l.append(e)}}
   setT('#st-y',S.anios_experiencia);
-  if(Array.isArray(S.clientes))$('#clients').innerHTML=S.clientes.filter(c=>c&&(c.nombre||c.logo)).map(c=>`<li>${c.logo?`<img src="${esc(src(c.logo))}" alt="${esc(c.nombre||'')}" loading="lazy">`:`<span class="nm">${esc(c.nombre)}</span>`}</li>`).join('');
+  if(Array.isArray(S.clientes))$('#clients').innerHTML=S.clientes.filter(c=>c&&(c.nombre||c.logo)).map(c=>`<li>${c.logo?`<img src="${esc(src(c.logo))}?v=2" alt="${esc(c.nombre||'')}" data-n="${esc(c.nombre||'')}">`:`<span class="nm">${esc(c.nombre)}</span>`}</li>`).join('');
   $('.clients').hidden=!$('#clients').children.length;
   const fit=im=>{const r=im.naturalWidth/im.naturalHeight;if(r)im.style.width=Math.round(Math.sqrt(r)*(innerWidth<520?50:58))+'px'};
-  document.querySelectorAll('#clients img').forEach(im=>im.complete?fit(im):im.addEventListener('load',()=>fit(im)));
+  document.querySelectorAll('#clients img').forEach(im=>{
+    const bad=()=>{const t=document.createElement('span');t.className='nm';t.textContent=im.dataset.n;im.replaceWith(t)};
+    if(im.complete&&im.naturalWidth)fit(im);else if(im.complete&&im.src)bad();
+    im.addEventListener('load',()=>fit(im));im.addEventListener('error',bad)});
   if(Array.isArray(S.herramientas))$('#tools').innerHTML=S.herramientas.map(x=>`<li class="box">${esc(x)}</li>`).join('');
   const D=Array.isArray(S.disciplinas)?S.disciplinas:[];
   $('#cells').innerHTML=D.map((x,i)=>`<button type="button" class="cell" data-c="${esc(x.categoria)}" data-p="${esc(x.proyecto)}" data-cur="Ver"><span class="hd"><h3>${esc(x.titulo)}</h3><span class="mono soft">${pad(i+1)}</span></span><span class="im"><img src="${esc(src(x.imagen))}" alt=""></span><span class="mono soft">${esc(x.descripcion)}</span></button>`).join('');
