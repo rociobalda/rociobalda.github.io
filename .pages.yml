@@ -46,6 +46,13 @@ content:
       - { name: sobre_destacado, label: "Sobre mí: final en rojo", type: string }
       - { name: anios_experiencia, label: Años de experiencia, type: string }
       - { name: herramientas, label: Herramientas, type: string, list: true }
+      - name: clientes
+        label: "Trabajé con (logos de clientes, con fondo transparente)"
+        type: object
+        list: true
+        fields:
+          - { name: nombre, label: Nombre, type: string }
+          - { name: logo, label: "Logo (PNG o SVG; si no hay, se muestra el nombre)", type: image }
       - name: disciplinas
         label: Disciplinas (celdas grises)
         type: object

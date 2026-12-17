@@ -123,11 +123,19 @@ body.ready .ul{background-size:100% .11em}
 .about .rgt{grid-column:3/5;display:grid;gap:clamp(28px,4vw,48px);align-content:space-between;padding-top:4px}
 .about .lead{font-size:var(--l);line-height:1.15;letter-spacing:-.025em;max-width:20em}
 .about .lead em{font-style:normal;color:var(--red)}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--ink)}
+.stats{display:grid;grid-template-columns:1fr;border-top:1px solid var(--ink)}
 .stats div{padding:12px 12px 0 0;display:grid;gap:4px}
 .stats div+div{border-left:1px solid var(--line);padding-left:12px}
-.stats b{font-weight:500;font-size:clamp(40px,4.6vw,72px);line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.stats b{font-weight:500;font-size:clamp(96px,11vw,176px);line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .stats b sup{font-size:.4em;color:var(--red);vertical-align:top;margin-left:.04em}
+.clients{display:grid;gap:12px}
+.clients ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.clients li{display:flex;align-items:center;justify-content:center;height:84px;padding:0 14px}
+.clients li+li{border-left:1px solid var(--line)}
+.clients img{max-width:100%;max-height:30px;object-fit:contain;filter:grayscale(1) brightness(0);opacity:.85;transition:filter .3s,opacity .3s}
+.clients li:hover img{filter:none;opacity:1}
+.clients .nm{font:500 var(--m)/1 var(--sans);letter-spacing:-.02em}
+@media(max-width:520px){.clients ul{grid-template-columns:1fr 1fr}.clients li:nth-child(3){border-left:0}.clients li:nth-child(n+3){border-top:1px solid var(--line)}}
 .tools{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 
 /* disciplines */
@@ -311,8 +319,8 @@ body.ready .ul{background-size:100% .11em}
     <p class="lead" id="ab-lead">Estudio Diseño Gráfico y hace más de tres años creo marcas, piezas editoriales y campañas. Cada proyecto <em>tiene que verse bien y funcionar.</em></p>
     <div class="stats">
       <div><b><span id="st-y">3</span><sup>+</sup></b><span class="mono soft">Años de experiencia</span></div>
-      <div><b id="st-d">04</b><span class="mono soft">Disciplinas</span></div>
     </div>
+    <div class="clients"><span class="mono soft">Trabajé con</span><ul id="clients"></ul></div>
     <ul class="tools mono" id="tools"><li class="box">Illustrator</li><li class="box">Photoshop</li><li class="box">InDesign</li><li class="box">Figma</li><li class="box">After Effects</li></ul>
   </div>
 </section>
@@ -433,10 +441,11 @@ const apply=()=>{const S=site;
   if(S.sobre_titulo){const h=$('#ab-t'),c=h.querySelector('.caret');h.textContent=S.sobre_titulo;h.append(c);h.setAttribute('aria-label',S.sobre_titulo+'.')}
   if(S.sobre_texto){const l=$('#ab-lead');l.textContent=S.sobre_texto+' ';if(S.sobre_destacado){const e=document.createElement('em');e.textContent=S.sobre_destacado;l.append(e)}}
   setT('#st-y',S.anios_experiencia);
+  if(Array.isArray(S.clientes))$('#clients').innerHTML=S.clientes.filter(c=>c&&(c.nombre||c.logo)).map(c=>`<li>${c.logo?`<img src="${esc(src(c.logo))}" alt="${esc(c.nombre||'')}" loading="lazy">`:`<span class="nm">${esc(c.nombre)}</span>`}</li>`).join('');
+  $('.clients').hidden=!$('#clients').children.length;
   if(Array.isArray(S.herramientas))$('#tools').innerHTML=S.herramientas.map(x=>`<li class="box">${esc(x)}</li>`).join('');
   const D=Array.isArray(S.disciplinas)?S.disciplinas:[];
   $('#cells').innerHTML=D.map((x,i)=>`<button type="button" class="cell" data-c="${esc(x.categoria)}" data-p="${esc(x.proyecto)}" data-cur="Ver"><span class="hd"><h3>${esc(x.titulo)}</h3><span class="mono soft">${pad(i+1)}</span></span><span class="im"><img src="${esc(src(x.imagen))}" alt=""></span><span class="mono soft">${esc(x.descripcion)}</span></button>`).join('');
-  $('#st-d').textContent=pad(D.length);
   setT('#enf',S.enfoque);setT('#ct-t',S.contacto_titulo);
   if(S.whatsapp)WA=String(S.whatsapp).replace(/\D/g,'');
   if(typeof S.email==='string')MAIL=S.email.trim();

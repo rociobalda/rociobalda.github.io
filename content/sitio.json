@@ -16,6 +16,24 @@
     "Figma",
     "After Effects"
   ],
+  "clientes": [
+    {
+      "nombre": "Clarín",
+      "logo": "img/cliente_clarin.png"
+    },
+    {
+      "nombre": "Roemmers",
+      "logo": ""
+    },
+    {
+      "nombre": "Stopello",
+      "logo": ""
+    },
+    {
+      "nombre": "Vesper",
+      "logo": ""
+    }
+  ],
   "disciplinas": [
     {
       "titulo": "Branding e identidad",
