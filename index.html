@@ -94,13 +94,9 @@ body.ready .ul{background-size:100% .11em}
 .now .lab .t{font:500 var(--s)/1.2 var(--sans);letter-spacing:0;transition:color .2s}
 .pin:hover .now .lab .t{color:var(--red)}
 .now .ctl{display:flex;align-items:center;gap:0}
-.now .ctl button .box{min-width:44px;text-align:center}
-.now .ctl button:first-child .box{border-right-width:0}
-.now .ctl button:hover .box{background:var(--ink);color:#fff;border-color:var(--ink)}
-.now .skip{margin-left:6px;white-space:nowrap}
-@media(max-width:520px){.now .skip .lg,.now .num{display:none}}
+.now .skip{white-space:nowrap}
+@media(max-width:520px){.now .skip .lg{display:none}}
 .now .skip:hover .box{background:var(--ink);color:#fff;border-color:var(--ink)}
-.now .num{margin-right:14px;font-variant-numeric:tabular-nums}
 .ticks{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:4px}
 .ticks i{width:14px;height:2px;background:var(--line);transition:background .3s,width .3s}
 .ticks i.on{background:var(--red);width:28px}
@@ -239,8 +235,8 @@ body.ready .ul{background-size:100% .11em}
   .now{background:#fff;padding-top:10px;bottom:0;padding-bottom:14px}
   .hl .l{font-size:22px;line-height:1.34}
   .scroll,.ticks{display:none}
-  .now{justify-content:space-between;flex-wrap:wrap;row-gap:10px}
-  .now .lab{max-width:none;width:100%;justify-content:space-between;text-align:left;padding:0}
+  .now{justify-content:space-between;align-items:center}
+  .now .lab{max-width:none;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:0}
   .about .lft,.about .rgt{grid-column:1/5}
   .cells{grid-template-columns:1fr 1fr}
   .cell{min-height:300px}
@@ -304,9 +300,6 @@ body.ready .ul{background-size:100% .11em}
     <div class="now">
       <button type="button" class="lab" id="s-open"><span class="t" id="s-title"></span><span class="mono soft" id="s-meta"></span></button>
       <div class="ctl mono">
-        <span class="num" id="s-num"></span>
-        <button type="button" id="s-prev" class="hit" aria-label="Proyecto anterior"><span class="box">↑</span></button>
-        <button type="button" id="s-next" class="hit" aria-label="Proyecto siguiente"><span class="box">↓</span></button>
         <a href="#sobre-mi" class="hit skip"><span class="box">Saltar<span class="lg"> proyectos</span> ↓</span></a>
       </div>
     </div>
@@ -480,9 +473,8 @@ const place=()=>{
   const k=Math.round(pos);
   if(k!==active){active=k;const w=works[k];
     cards.forEach((c,i)=>c.classList.toggle('on',i===k));
-    $('#s-meta').textContent=[w.c,yr(w)].filter(Boolean).join(' · ');
+    $('#s-meta').textContent=w.c||'';
     $('#s-title').textContent=w.t;
-    $('#s-num').textContent=`${pad(k+1)} / ${pad(n)}`;
     [...$('#ticks').children].forEach((t,i)=>t.classList.toggle('on',i===k))}
 };
 const goTo=k=>{const n=works.length;k=Math.max(0,Math.min(n-1,k));const {top,len}=metrics();
@@ -493,8 +485,6 @@ $('.pin').addEventListener('click',e=>{if(e.target.closest('button,a'))return;
   const c=e.target.closest('.c');const i=c?+c.dataset.i:active;
   if(i!==active&&Math.abs(i-pos)>.6)goTo(i);else if(active>=0)openP(active,'Todos')});
 $('#s-open').addEventListener('click',()=>active>=0&&openP(active,'Todos'));
-$('#s-prev').addEventListener('click',()=>goTo(active-1));
-$('#s-next').addEventListener('click',()=>goTo(active+1));
 
 /* index */
 const build=()=>{
