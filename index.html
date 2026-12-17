@@ -132,7 +132,7 @@ body.ready .ul{background-size:100% .11em}
 .clients ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .clients li{display:flex;align-items:center;justify-content:center;height:84px;padding:0 14px}
 .clients li+li{border-left:1px solid var(--line)}
-.clients img{max-width:100%;max-height:30px;object-fit:contain;filter:grayscale(1) brightness(0);opacity:.85;transition:filter .3s,opacity .3s}
+.clients img{max-width:82%;height:auto;filter:grayscale(1) contrast(1.2);opacity:.8;transition:filter .3s,opacity .3s}
 .clients li:hover img{filter:none;opacity:1}
 .clients .nm{font:500 var(--m)/1 var(--sans);letter-spacing:-.02em}
 @media(max-width:520px){.clients ul{grid-template-columns:1fr 1fr}.clients li:nth-child(3){border-left:0}.clients li:nth-child(n+3){border-top:1px solid var(--line)}}
@@ -443,6 +443,8 @@ const apply=()=>{const S=site;
   setT('#st-y',S.anios_experiencia);
   if(Array.isArray(S.clientes))$('#clients').innerHTML=S.clientes.filter(c=>c&&(c.nombre||c.logo)).map(c=>`<li>${c.logo?`<img src="${esc(src(c.logo))}" alt="${esc(c.nombre||'')}" loading="lazy">`:`<span class="nm">${esc(c.nombre)}</span>`}</li>`).join('');
   $('.clients').hidden=!$('#clients').children.length;
+  const fit=im=>{const r=im.naturalWidth/im.naturalHeight;if(r)im.style.width=Math.round(Math.sqrt(r)*(innerWidth<520?50:58))+'px'};
+  document.querySelectorAll('#clients img').forEach(im=>im.complete?fit(im):im.addEventListener('load',()=>fit(im)));
   if(Array.isArray(S.herramientas))$('#tools').innerHTML=S.herramientas.map(x=>`<li class="box">${esc(x)}</li>`).join('');
   const D=Array.isArray(S.disciplinas)?S.disciplinas:[];
   $('#cells').innerHTML=D.map((x,i)=>`<button type="button" class="cell" data-c="${esc(x.categoria)}" data-p="${esc(x.proyecto)}" data-cur="Ver"><span class="hd"><h3>${esc(x.titulo)}</h3><span class="mono soft">${pad(i+1)}</span></span><span class="im"><img src="${esc(src(x.imagen))}" alt=""></span><span class="mono soft">${esc(x.descripcion)}</span></button>`).join('');

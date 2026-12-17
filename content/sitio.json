@@ -23,15 +23,15 @@
     },
     {
       "nombre": "Roemmers",
-      "logo": ""
+      "logo": "img/cliente_roemmers.png"
     },
     {
       "nombre": "Stopello",
-      "logo": ""
+      "logo": "img/cliente_stopello.png"
     },
     {
       "nombre": "Vesper",
-      "logo": ""
+      "logo": "img/cliente_vesper.png"
     }
   ],
   "disciplinas": [
