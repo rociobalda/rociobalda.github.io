@@ -137,14 +137,16 @@ body.ready .ul{background-size:100% .11em}
 
 /* disciplines */
 .cells{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding-bottom:2px}
-.cell{display:grid;grid-template-rows:auto 1fr auto;min-height:clamp(380px,36vw,520px);padding:14px;background:var(--cell);text-align:left;transition:background .3s}
-.cell .hd{display:flex;justify-content:space-between;gap:10px}
-.cell h3{font-size:22px;line-height:1.1;letter-spacing:-.02em;max-width:9em}
-.cell .im{display:block;align-self:center;margin:28px 0;overflow:hidden;aspect-ratio:808/632;background:#e6e5e1}
-.cell img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.cell:hover{background:#ecebe8}
-.cell:hover img{transform:scale(1.05)}
-.cell:hover h3{color:var(--red)}
+.cell{display:grid;grid-template-rows:auto auto;padding:0;background:var(--cell);text-align:left}
+.cell .im{position:relative;display:block;overflow:hidden;aspect-ratio:808/632;background:#e6e5e1}
+.cell .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.cell .im img.on{opacity:1}
+.cell:hover .im img{transform:scale(1.04)}
+.cell .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 14px 16px}
+.cell h3{font-size:var(--m);line-height:1.2;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
+.cell .ar{transition:transform .3s,color .2s}
+.cell:hover h3,.cell:hover .ar{color:var(--red)}
+.cell:hover .ar{transform:translateX(4px)}
 
 /* trail */
 .trail{position:relative;height:78vh;min-height:520px;display:grid;place-items:center;overflow:hidden;text-align:center;touch-action:pan-y}
@@ -239,7 +241,6 @@ body.ready .ul{background-size:100% .11em}
   .now .lab{max-width:none;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:0}
   .about .lft,.about .rgt{grid-column:1/5}
   .cells{grid-template-columns:1fr 1fr}
-  .cell{min-height:300px}
   .index button{grid-template-columns:2.4rem 1fr 4rem}
   .index .ic{display:none}
   .index b{font-size:20px}
@@ -440,7 +441,15 @@ const apply=()=>{const S=site;
     im.addEventListener('load',()=>fit(im));im.addEventListener('error',bad)});
   if(Array.isArray(S.herramientas))$('#tools').innerHTML=S.herramientas.map(x=>`<li class="box">${esc(x)}</li>`).join('');
   const D=Array.isArray(S.disciplinas)?S.disciplinas:[];
-  $('#cells').innerHTML=D.map((x,i)=>`<button type="button" class="cell" data-c="${esc(x.categoria)}" data-p="${esc(x.proyecto)}" data-cur="Ver"><span class="hd"><h3>${esc(x.titulo)}</h3><span class="mono soft">${pad(i+1)}</span></span><span class="im"><img src="${esc(src(x.imagen))}" alt=""></span><span class="mono soft">${esc(x.descripcion)}</span></button>`).join('');
+  const others=D.map(x=>(x.proyecto||'').trim().toLowerCase());
+  const pics=x=>{const t=(x.proyecto||'').trim().toLowerCase(),own=base.find(w=>w.t.trim().toLowerCase()===t);
+    const pool=[own,...base.filter(w=>w!==own&&w.c===x.categoria&&!others.includes(w.t.trim().toLowerCase()))].filter(Boolean);
+    const own_=(Array.isArray(x.imagenes)?x.imagenes.map(src):[]).filter(Boolean);if(own_.length)return [...new Set(own_)];
+    const L=[src(x.imagen)];
+    for(const w of pool)for(const u of [w.cover,...w.imgs])if(u&&!/\.gif$/i.test(u)&&L.length<5)L.push(u);
+    return [...new Set(L.filter(Boolean))]};
+  $('#cells').innerHTML=D.map(x=>`<button type="button" class="cell" data-c="${esc(x.categoria)}" data-p="${esc(x.proyecto)}" data-cur="Ver" aria-label="${esc(x.titulo)}: ${esc(x.descripcion)}"><span class="im">${pics(x).map((u,j)=>`<img src="${esc(u)}" alt="" ${j?'loading="lazy"':'class="on"'}>`).join('')}</span><span class="cap"><h3>${esc(x.titulo)}</h3><span class="ar mono" aria-hidden="true">→</span></span></button>`).join('');
+  cycleCells();
   setT('#enf',S.enfoque);setT('#ct-t',S.contacto_titulo);
   if(S.whatsapp)WA=String(S.whatsapp).replace(/\D/g,'');
   if(typeof S.email==='string')MAIL=S.email.trim();
@@ -496,6 +505,20 @@ const build=()=>{
   active=-1;place();
 };
 /* a discipline cell opens its chosen project (or the first of its category); Anterior/Siguiente then stay in that category */
+/* discipline cells: images change on their own, faster while hovered */
+function cycleCells(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.querySelectorAll('#cells .cell').forEach((c,i)=>{
+    const imgs=[...c.querySelectorAll('.im img')];if(imgs.length<2)return;
+    let k=0,t=null,seen=false;
+    const next=()=>{imgs[k].classList.remove('on');k=(k+1)%imgs.length;imgs[k].classList.add('on')};
+    const run=ms=>{clearInterval(t);t=setInterval(()=>{if(seen&&!document.hidden)next()},ms)};
+    new IntersectionObserver(([e])=>{seen=e.isIntersecting}).observe(c);
+    setTimeout(()=>run(3200),i*800);
+    c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){next();run(1000)}});
+    c.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')run(3200)});
+  });
+}
 $('#cells').addEventListener('click',e=>{const c=e.target.closest('.cell');if(!c)return;const k=c.dataset.c||'Todos';
   const t=(c.dataset.p||'').trim().toLowerCase();let i=t?works.findIndex(w=>w.t.trim().toLowerCase()===t):-1;
   if(i<0)i=works.findIndex(w=>w.c===k);if(i<0)openP(0,'Todos');else openP(i,works[i].c===k?k:'Todos')});

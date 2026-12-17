@@ -63,6 +63,7 @@ content:
           - { name: imagen, label: Imagen, type: image }
           - { name: categoria, label: Categoría (al tocar la celda abre esos proyectos), type: string }
           - { name: proyecto, label: Proyecto que abre (título exacto del proyecto), type: string }
+          - { name: imagenes, label: "Imágenes que van rotando (opcional; si está vacío usa las del proyecto)", type: image, list: true }
       - { name: enfoque, label: Frase de la sección Enfoque, type: text }
       - { name: contacto_titulo, label: "Contacto: título en rojo", type: string }
       - { name: email, label: Email de contacto, type: string }
