@@ -196,29 +196,23 @@ body.ready .ul{background-size:100% .11em}
 #proj{position:fixed;inset:0;z-index:60;background:#fff;overflow:auto;display:none}
 #proj.open{display:block}
 .pbar{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.92);display:flex;align-items:center;gap:0;height:56px}
-.pbar .sp{flex:1;text-align:center}
-#p-prev .box{border-right-width:0}
 .pbar button:hover .box{background:var(--ink);color:#fff;border-color:var(--ink)}
-.phead{padding-top:28px;padding-bottom:28px;row-gap:22px;align-items:start}
-.phead h2{grid-column:1/5;max-width:14em}
+#proj{--pw:min(1100px,calc(100vw - 2*var(--gut)))}
+.phead{width:var(--pw);margin:0 auto;padding:clamp(40px,8vh,90px) 0 clamp(40px,7vh,70px);display:grid;gap:18px;justify-items:start}
 .phead h2::after{content:".";color:var(--red)}
-.phead .meta{display:grid;gap:8px;align-content:start}
-.phead .desc{grid-column:3/5;display:grid;gap:14px}
+.phead .desc{display:grid;gap:18px;max-width:40em}
 .phead .more{display:grid;gap:14px}
 .phead .more:empty{display:none}
 .phead .more div{display:grid;gap:4px;padding-top:12px;border-top:1px solid var(--line)}
 .phead .more p{white-space:pre-line}
 .phead .acts{display:flex;gap:6px;flex-wrap:wrap}
 .phead .acts a:hover .box{background:var(--ink);color:#fff;border-color:var(--ink)}
-.del .box{color:var(--red)}
-.del.sure .box{background:var(--red);color:#fff;border-color:var(--red)}
-.sheet{display:grid;gap:0;padding-top:clamp(60px,10vh,120px);padding-bottom:clamp(100px,16vh,180px);border-top:1px solid var(--line)}
-.sheet figure{margin:0;align-items:start}
-.sheet figcaption{position:sticky;top:76px}
-.sheet img{grid-column:2/5;width:100%;height:auto;background:var(--cell)}
-.pend{text-align:center;padding-bottom:60px;display:grid;justify-items:center;gap:14px}
-.pend button .box{padding:8px 12px}
-.pend button:hover .box{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sheet{width:var(--pw);margin:0 auto;padding-bottom:clamp(60px,10vh,120px)}
+.sheet img{display:block;width:100%;height:auto;background:var(--cell)}
+.pend{display:grid;justify-items:center;padding:clamp(50px,9vh,100px) var(--gut);border-top:1px solid var(--line)}
+.pend .nx{display:grid;justify-items:center;gap:10px;text-align:center}
+.pend .nx .l{transition:color .2s}
+.pend .nx:hover .l{color:var(--red)}
 
 /* cursor */
 #cur{position:fixed;left:0;top:0;z-index:90;pointer-events:none;opacity:0;transition:opacity .2s}
@@ -248,9 +242,6 @@ body.ready .ul{background-size:100% .11em}
   #contacto .tt .xl{font-size:clamp(34px,9vw,46px)}
   .phone{order:3;width:100%}
   .foot .g4{grid-template-columns:1fr 1fr}
-  .phead .desc{grid-column:1/5}
-  .phead .meta{grid-column:span 2}
-  .sheet figure{display:block}.sheet figcaption{display:none}
   #intro .who h1{grid-column:1/5}
   #pct{grid-column:1/5;justify-self:start;margin-top:12px}
   #intro .row .hide{display:none}
@@ -372,20 +363,16 @@ body.ready .ul{background-size:100% .11em}
 <div id="proj" role="dialog" aria-modal="true" aria-labelledby="p-title">
   <div class="pbar wrap mono">
     <button type="button" id="p-back" class="hit"><span class="box">← Volver</span></button>
-    <span class="sp soft" id="p-n"></span>
-    <button type="button" id="p-prev" class="hit"><span class="box">Anterior</span></button>
-    <button type="button" id="p-next" class="hit"><span class="box">Siguiente</span></button>
   </div>
-  <div class="phead g4 wrap">
+  <div class="phead">
+    <span class="mono soft" id="p-meta"></span>
     <h2 id="p-title" class="xl"></h2>
-    <div class="meta mono"><span><span class="tag red" id="p-cat"></span></span><span id="p-year" class="soft"></span></div>
-    <div class="meta mono soft" id="p-dl"></div>
     <div class="desc"><p id="p-desc"></p><div class="more" id="p-more"></div>
       <div class="acts mono"><a id="p-link" href="#" class="hit"><span class="box">Ver en Behance ↗</span></a></div>
     </div>
   </div>
-  <div class="sheet wrap" id="strip"></div>
-  <div class="pend mono"><span class="soft">Fin del proyecto</span><button type="button" id="p-nx" class="hit"><span class="box">Siguiente proyecto ↓</span></button></div>
+  <div class="sheet" id="strip"></div>
+  <div class="pend"><button type="button" id="p-nx" class="nx"><span class="mono soft">Siguiente proyecto</span><span class="l" id="p-nxt"></span></button></div>
 </div>
 
 
@@ -566,23 +553,19 @@ const vis=()=>works.map((w,i)=>i).filter(i=>scope==='Todos'||works[i].c===scope)
 const openP=(i,sc)=>{
   const w=works[i];if(!w)return;cur=i;if(sc)scope=sc;
   if(!P.classList.contains('open')){lastFocus=document.activeElement;P.classList.add('open');document.body.classList.add('lock')}
-  const v=vis();$('#p-n').textContent=`Proyecto ${pad(Math.max(1,v.indexOf(i)+1))} / ${pad(v.length)}`;
-  $('#p-cat').textContent=w.c||'Proyecto';$('#p-cat').hidden=false;
-  $('#p-year').textContent=w.y||'';
+  $('#p-meta').textContent=[w.c,w.y].filter(Boolean).join(' · ');
+  const v=vis(),nx=works[v[(v.indexOf(i)+1)%v.length]];$('#p-nxt').textContent=nx?nx.t+' →':'';$('.pend').hidden=v.length<2;
   $('#p-desc').textContent=w.d||'';
   $('#p-more').innerHTML=[['Desafío',w.ds],['Idea',w.id],['Resultado',w.rs]].filter(x=>x[1]).map(([k,v])=>`<div><span class="mono soft">${k}</span><p>${esc(v)}</p></div>`).join('');
-  $('#p-dl').innerHTML=[w.f,w.to].filter(Boolean).map(esc).join('<br>');
   $('#p-title').textContent=w.t;
   const ok=/^https:\/\//.test(w.u||'');$('#p-link').hidden=!ok;if(ok)$('#p-link').href=w.u;
   $('#p-link .box').textContent=/behance\.net/.test(w.u||'')?'Ver en Behance ↗':'Ver proyecto ↗';
-  strip.innerHTML=w.imgs.map((s,j)=>`<figure class="g4"><figcaption class="mono soft">${pad(j+1)} / ${pad(w.imgs.length)}</figcaption><img src="${esc(s)}" alt="${esc(w.t)}, imagen ${j+1}" loading="${j<3?'eager':'lazy'}"></figure>`).join('');
+  strip.innerHTML=w.imgs.map((s,j)=>`<img src="${esc(s)}" alt="${esc(w.t)}, imagen ${j+1}" loading="${j<3?'eager':'lazy'}">`).join('');
   P.scrollTop=0;$('#p-back').focus();
 };
 const closeP=()=>{P.classList.remove('open');document.body.classList.remove('lock');lastFocus?.focus?.()};
 const step=d=>{const v=vis();const k=v.indexOf(cur);openP(v[(k+d+v.length)%v.length])};
 $('#p-back').addEventListener('click',closeP);
-$('#p-prev').addEventListener('click',()=>step(-1));
-$('#p-next').addEventListener('click',()=>step(1));
 $('#p-nx').addEventListener('click',()=>step(1));
 addEventListener('keydown',e=>{if(!P.classList.contains('open'))return;
   if(e.key==='Escape')closeP();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
