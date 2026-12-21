@@ -163,30 +163,21 @@
       "link": "https://www.behance.net/gallery/224696263/Afiche-Tipografico-Demoliendo-Hoteles"
     },
     {
-      "titulo": "Fanzine Abuelas de Plaza de Mayo",
-      "categoria": "Editorial",
+      "titulo": "Abuelas de Plaza de Mayo",
+      "categoria": "Sistema gráfico",
       "fecha": "Diciembre 2024",
       "portada": "img/p4_cover.jpg",
       "imagenes": [
         "img/w4_0.jpg",
-        "img/w4_1.jpg"
+        "img/w4_1.jpg",
+        "img/w4_2.jpg",
+        "img/w4_3.jpg",
+        "img/w4_4.jpg"
       ],
-      "descripcion": "Fanzine plegable sobre Abuelas de Plaza de Mayo, con collage, ilustración y fotografía de archivo.",
+      "descripcion": "Sistema gráfico sobre Abuelas de Plaza de Mayo y la memoria en Montserrat: dos afiches, un fanzine plegable y stickers con QR que invitan a seguir buscando a los nietos y nietas.",
       "disciplinas": "Diseño gráfico",
       "herramientas": "Illustrator, Photoshop",
       "link": "https://www.behance.net/gallery/213869459/Fanzine-Abuelas-de-Plaza-de-Mayo"
-    },
-    {
-      "titulo": "Aficheta Timmy Turner",
-      "categoria": "Afiches",
-      "fecha": "Diciembre 2023",
-      "portada": "img/p5_cover.jpg",
-      "imagenes": [
-        "img/w5_0.jpg"
-      ],
-      "descripcion": "Aficheta ilustrada de Timmy Turner, de «Los padrinos mágicos», en rojo y celeste.",
-      "disciplinas": "Diseño gráfico, ilustración, diseño de personajes",
-      "link": "https://www.behance.net/gallery/187092339/Aficheta-Timmy-Turner-Los-padrinos-magicos"
     }
   ]
 }
