@@ -89,6 +89,19 @@
         "img/w2_7.jpg",
         "img/w2_5.jpg"
       ]
+    },
+    {
+      "titulo": "Diseño web y UX",
+      "descripcion": "Sitios y prototipos pensados para desktop y mobile.",
+      "imagen": "img/p8_cover.jpg",
+      "categoria": "Diseño web y UX",
+      "proyecto": "Casa Rafael",
+      "imagenes": [
+        "img/p8_cover.jpg",
+        "img/w8_2.jpg",
+        "img/w8_1.jpg",
+        "img/w8_3.jpg"
+      ]
     }
   ],
   "enfoque": "Una idea clara, una forma precisa y un detalle que se recuerda.",

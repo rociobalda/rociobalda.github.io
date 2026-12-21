@@ -133,7 +133,7 @@ body.ready .ul{background-size:100% .11em}
 .tools{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 
 /* disciplines */
-.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding-bottom:2px}
+.cells{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:2px;padding-bottom:2px}
 .cell{display:grid;grid-template-rows:auto auto;padding:0;background:var(--cell);text-align:left}
 .cell .im{position:relative;display:block;overflow:hidden;aspect-ratio:808/632;background:#e6e5e1}
 .cell .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
@@ -245,6 +245,7 @@ body.ready .ul{background-size:100% .11em}
   #pct{grid-column:1/5;justify-self:start;margin-top:12px}
   #intro .row .hide{display:none}
 }
+@media(max-width:900px){.cell:last-child:nth-child(odd){grid-column:1/-1}.cell:last-child:nth-child(odd) .im{aspect-ratio:1616/632}}
 @media(max-width:520px){.cells{grid-template-columns:1fr 1fr}.cell .cap{padding:10px 12px 12px}.cell h3{font-size:var(--s);white-space:normal}.cell .ar{display:none}#intro .row{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -439,6 +440,7 @@ const apply=()=>{const S=site;
     for(const w of pool)for(const u of [w.cover,...w.imgs])if(u&&!/\.gif$/i.test(u)&&L.length<5)L.push(u);
     return [...new Set(L.filter(Boolean))]};
   $('#cells').innerHTML=D.map(x=>`<button type="button" class="cell" data-c="${esc(x.categoria)}" data-p="${esc(x.proyecto)}" data-cur="Ver" aria-label="${esc(x.titulo)}: ${esc(x.descripcion)}"><span class="im">${pics(x).map((u,j)=>`<img src="${esc(u)}" alt="" ${j?'loading="lazy"':'class="on"'}>`).join('')}</span><span class="cap"><h3>${esc(x.titulo)}</h3><span class="ar mono" aria-hidden="true">→</span></span></button>`).join('');
+  $('#cells').style.setProperty('--n',String(D.length>4?D.length:4));
   cycleCells();
   setT('#enf',S.enfoque);setT('#ct-t',S.contacto_titulo);
   if(S.whatsapp)WA=String(S.whatsapp).replace(/\D/g,'');
@@ -582,7 +584,7 @@ const openP=(i,sc)=>{
   $('#p-more').innerHTML=[['Desafío',w.ds],['Idea',w.id],['Resultado',w.rs]].filter(x=>x[1]).map(([k,v])=>`<div><span class="mono soft">${k}</span><p>${esc(v)}</p></div>`).join('');
   $('#p-title').textContent=w.t;
   const ok=/^https:\/\//.test(w.u||'');$('#p-link').hidden=!ok;if(ok)$('#p-link').href=w.u;
-  $('#p-link .box').textContent=/behance\.net/.test(w.u||'')?'Ver en Behance ↗':/clarin\.com/.test(w.u||'')?'Ver la nota en Clarín ↗':'Ver proyecto ↗';
+  $('#p-link .box').textContent=/behance\.net/.test(w.u||'')?'Ver en Behance ↗':/clarin\.com/.test(w.u||'')?'Ver la nota en Clarín ↗':/figma\.com/.test(w.u||'')?'Ver prototipo en Figma ↗':'Ver proyecto ↗';
   strip.innerHTML=w.imgs.map((s,j)=>`<img src="${esc(s)}" alt="${esc(w.t)}, imagen ${j+1}" loading="${j<3?'eager':'lazy'}">`).join('');
   P.scrollTop=0;$('#p-back').focus();
 };
