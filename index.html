@@ -478,6 +478,7 @@ addEventListener('resize',()=>requestAnimationFrame(place));
 const pin=$('.pin');
 /* mouse: the card under the cursor's column comes forward */
 pin.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!works.length)return;
+  const dr=deck.getBoundingClientRect();if(e.clientY<dr.top-20||e.clientY>dr.bottom+20||e.target.closest('.now,.hl,.ticks'))return;
   const r=pin.getBoundingClientRect(),g=innerWidth*.08,t=(e.clientX-r.left-g)/(r.width-2*g);
   setActive(Math.floor(Math.max(0,Math.min(.9999,t))*works.length))});
 /* touch: swipe sideways */
