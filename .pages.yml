@@ -21,6 +21,8 @@ content:
           - { name: fecha, label: Fecha (ej. Julio 2025), type: string }
           - { name: portada, label: Portada, type: image }
           - { name: imagenes, label: Imágenes y GIFs del proyecto (en orden), type: image, list: true }
+          - { name: scroll_desktop, label: "Web: página completa para scrollear en la notebook (opcional)", type: image }
+          - { name: scroll_mobile, label: "Web: página completa para scrollear en el celular (opcional)", type: image }
           - { name: descripcion, label: Descripción (resumen corto), type: text }
           - { name: desafio, label: "Desafío (opcional: qué había que resolver)", type: text }
           - { name: idea, label: "Idea (opcional: cómo lo resolviste)", type: text }

@@ -81,12 +81,13 @@
       "link": "https://www.figma.com/proto/FDdOgLnustrlR4CpAybMnD/DG3?node-id=477-196&page-id=431%3A4&starting-point-node-id=477%3A196",
       "portada": "img/p9_cover.jpg",
       "imagenes": [
-        "img/w9_0.jpg",
+        "img/w9_5.jpg",
         "img/w9_1.jpg",
         "img/w9_4.jpg",
         "img/w9_2.jpg",
         "img/w9_3.jpg"
-      ]
+      ],
+      "scroll_desktop": "img/s9_desk.jpg"
     },
     {
       "titulo": "The Wine Club",
@@ -141,11 +142,13 @@
       "link": "https://www.figma.com/proto/Kp4RoNo4R7dmIdbXaFDfa1/Casa-Rafael?node-id=444-421&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=444%3A751&show-proto-sidebar=1",
       "portada": "img/p8_cover.jpg",
       "imagenes": [
-        "img/w8_4.jpg",
+        "img/w8_5.jpg",
         "img/w8_2.jpg",
         "img/w8_1.jpg",
         "img/w8_3.jpg"
-      ]
+      ],
+      "scroll_desktop": "img/s8_desk.jpg",
+      "scroll_mobile": "img/s8_mob.jpg"
     },
     {
       "titulo": "Demoliendo Hoteles",
