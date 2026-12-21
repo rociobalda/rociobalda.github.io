@@ -208,6 +208,15 @@ body.ready .ul{background-size:100% .11em}
 .phead .acts a:hover .box{background:var(--ink);color:#fff;border-color:var(--ink)}
 .sheet{width:var(--pw);margin:0 auto;padding-bottom:clamp(60px,10vh,120px)}
 .sheet img{display:block;width:100%;height:auto;background:var(--cell)}
+#p-link.proto .box{background:var(--red);color:#fff;border-color:var(--red);padding:12px 18px;display:inline-flex;align-items:center;gap:10px}
+#p-link.proto:hover .box{background:var(--ink);border-color:var(--ink)}
+#p-link.proto .box::before,.pcta .dot{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+@media(prefers-reduced-motion:reduce){#p-link.proto .box::before,.pcta .dot{animation:none}}
+.pcta{display:grid;justify-items:center;gap:18px;text-align:center;padding:clamp(56px,10vh,110px) var(--gut) 0}
+.pcta h3{font-weight:500;font-size:var(--xl);letter-spacing:-.03em;line-height:1;margin:0}
+.pcta a .box{background:var(--red);color:#fff;border-color:var(--red);padding:14px 22px;display:inline-flex;align-items:center;gap:10px}
+.pcta a:hover .box{background:var(--ink);border-color:var(--ink)}
 .pend{display:grid;justify-items:center;padding:clamp(50px,9vh,100px) var(--gut);border-top:1px solid var(--line)}
 .pend .nx{display:grid;justify-items:center;gap:10px;text-align:center}
 .pend .nx .l{transition:color .2s}
@@ -369,6 +378,7 @@ body.ready .ul{background-size:100% .11em}
     </div>
   </div>
   <div class="sheet" id="strip"></div>
+  <div class="pcta" id="p-cta" hidden><span class="mono soft">Prototipo interactivo</span><h3>Navegalo vos.</h3><a id="p-cta-a" href="#" class="hit mono" target="_blank" rel="noopener"><span class="box"><i class="dot" aria-hidden="true"></i>Abrir prototipo en Figma ↗</span></a></div>
   <div class="pend"><button type="button" id="p-nx" class="nx"><span class="mono soft">Siguiente proyecto</span><span class="l" id="p-nxt"></span></button></div>
 </div>
 
@@ -584,7 +594,8 @@ const openP=(i,sc)=>{
   $('#p-more').innerHTML=[['Desafío',w.ds],['Idea',w.id],['Resultado',w.rs]].filter(x=>x[1]).map(([k,v])=>`<div><span class="mono soft">${k}</span><p>${esc(v)}</p></div>`).join('');
   $('#p-title').textContent=w.t;
   const ok=/^https:\/\//.test(w.u||'');$('#p-link').hidden=!ok;if(ok)$('#p-link').href=w.u;
-  $('#p-link .box').textContent=/behance\.net/.test(w.u||'')?'Ver en Behance ↗':/clarin\.com/.test(w.u||'')?'Ver la nota en Clarín ↗':/figma\.com/.test(w.u||'')?'Ver prototipo en Figma ↗':'Ver proyecto ↗';
+  $('#p-link .box').textContent=/behance\.net/.test(w.u||'')?'Ver en Behance ↗':/clarin\.com/.test(w.u||'')?'Ver la nota en Clarín ↗':/figma\.com/.test(w.u||'')?'Probá el prototipo ↗':'Ver proyecto ↗';
+  {const fg=ok&&/figma\.com\/proto/.test(w.u);$('#p-link').classList.toggle('proto',fg);$('#p-cta').hidden=!fg;if(fg)$('#p-cta-a').href=w.u}
   strip.innerHTML=w.imgs.map((s,j)=>`<img src="${esc(s)}" alt="${esc(w.t)}, imagen ${j+1}" loading="${j<3?'eager':'lazy'}">`).join('');
   P.scrollTop=0;$('#p-back').focus();
 };
