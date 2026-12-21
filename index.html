@@ -78,7 +78,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 #inicio{position:relative}
 .pin{cursor:pointer;position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;touch-action:pan-y}
 .deck{--cw:min(38vw,560px,calc((100svh - 300px)*1.28));position:absolute;left:50%;top:54%;width:var(--cw);aspect-ratio:808/632;margin-left:calc(var(--cw)/-2);transform:translateY(-50%)}
-.deck .c{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform,opacity;cursor:pointer;background:var(--cell);box-shadow:0 26px 50px -34px rgba(0,0,0,.4);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s ease,box-shadow .5s ease}
+.deck .c{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform,opacity;cursor:pointer;background:var(--cell);box-shadow:0 26px 50px -34px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .5s ease,box-shadow .45s ease}
 .deck .c img{width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
 .deck .c.on{box-shadow:0 44px 80px -40px rgba(0,0,0,.5)}
 .hl{position:absolute;left:var(--gut);top:88px;width:min(24vw,330px);display:grid;gap:14px}
@@ -458,15 +458,25 @@ const yr=w=>(w.y||'').split(' ').pop();
 const deck=$('#deck');
 let cards=[],pos=0,active=-1;
 const narrow=()=>innerWidth<900;
-/* horizontal fan: the active card faces front, the others lean back on each side */
+/* wide screens: a fixed row of overlapping cards; each one keeps its place, the one under the cursor rises to the top.
+   narrow screens: a fan you swipe through */
+const geo=()=>{const n=works.length,cw=deck.offsetWidth,av=Math.min(innerWidth*.9,1500);
+  const s=n>1?Math.min(cw*.22,(av-cw)/(n-1)):0,S=cw+(n-1)*s;return{n,cw,s,L:cw/2-S/2}};
 const place=()=>{
   const n=works.length;if(!n)return;
   const cw=deck.offsetWidth,nw=narrow();
-  cards.forEach((c,i)=>{const d=i-pos,ad=Math.abs(d),sg=Math.sign(d);
-    if(ad>(nw?2:3)){c.style.opacity='0';c.style.pointerEvents='none'}else{c.style.opacity='1';c.style.pointerEvents=''}
-    const x=ad?sg*(cw*(nw?.40:.58)+(ad-1)*cw*(nw?.10:.21)):0;
-    c.style.transform=`perspective(1600px) translate3d(${x}px,0,${ad?-160-ad*90:0}px) rotateY(${ad?-sg*(nw?32:40):0}deg)`;
+  if(nw)cards.forEach((c,i)=>{const d=i-pos,ad=Math.abs(d),sg=Math.sign(d);
+    if(ad>2){c.style.opacity='0';c.style.pointerEvents='none'}else{c.style.opacity='1';c.style.pointerEvents=''}
+    const x=ad?sg*(cw*.40+(ad-1)*cw*.10):0;
+    c.style.transformOrigin='50% 50%';c.style.boxShadow='';
+    c.style.transform=`perspective(1600px) translate3d(${x}px,0,${ad?-160-ad*90:0}px) rotateY(${ad?-sg*32:0}deg)`;
     c.style.zIndex=String(100-ad*10)});
+  else{const g=geo();cards.forEach((c,i)=>{const d=i-pos,ad=Math.abs(d);
+    c.style.opacity='1';c.style.pointerEvents='';
+    c.style.transformOrigin=d<0?'0 50%':d>0?'100% 50%':'50% 50%';
+    c.style.transform=`translate3d(${g.L+i*g.s}px,${ad?0:-14}px,0) scale(${ad?.9:1})`;
+    c.style.boxShadow=d<0?'-18px 0 26px -18px rgba(0,0,0,.45)':d>0?'18px 0 26px -18px rgba(0,0,0,.45)':'';
+    c.style.zIndex=String(100-ad)})}
   const w=works[pos];
   cards.forEach((c,i)=>c.classList.toggle('on',i===pos));
   $('#s-meta').textContent=w.c||'';
@@ -476,11 +486,13 @@ const place=()=>{
 const setActive=k=>{const n=works.length;if(!n)return;k=Math.max(0,Math.min(n-1,k));if(k===pos&&active===k)return;pos=active=k;place()};
 addEventListener('resize',()=>requestAnimationFrame(place));
 const pin=$('.pin');
-/* mouse: the card under the cursor's column comes forward */
-pin.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!works.length)return;
-  const dr=deck.getBoundingClientRect();if(e.clientY<dr.top-20||e.clientY>dr.bottom+20||e.target.closest('.now,.hl,.ticks'))return;
-  const r=pin.getBoundingClientRect(),g=innerWidth*.08,t=(e.clientX-r.left-g)/(r.width-2*g);
-  setActive(Math.floor(Math.max(0,Math.min(.9999,t))*works.length))});
+/* mouse: whichever card's visible part is under the cursor comes forward. Cards never move sideways,
+   so the card that rises is still under the cursor and nothing jumps */
+pin.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!works.length||narrow())return;
+  const dr=deck.getBoundingClientRect();if(e.clientY<dr.top-30||e.clientY>dr.bottom+30||e.target.closest('.now,.hl,.ticks'))return;
+  const g=geo(),x=e.clientX-dr.left-g.L,a=pos;let k;
+  if(x<a*g.s)k=Math.floor(x/g.s);else if(x<a*g.s+g.cw)k=a;else k=a+1+Math.floor((x-a*g.s-g.cw)/g.s);
+  setActive(k)});
 /* touch: swipe sideways */
 let sx=null,sy=0,swiped=false;
 pin.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;sx=e.clientX;sy=e.clientY;swiped=false});
