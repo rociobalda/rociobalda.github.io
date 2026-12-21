@@ -113,6 +113,7 @@ body.ready .ul{background-size:100% .11em}
 .about .lft .caret{display:inline-block;width:.14em;height:.8em;background:#fff;margin-left:.06em;vertical-align:-.02em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .about{align-items:stretch}
+@media(max-width:900px){.about{padding-top:72px;padding-bottom:44px}}
 .about .rgt{grid-column:3/5;display:grid;gap:clamp(28px,4vw,48px);align-content:space-between;padding-top:4px}
 .about .lead{font-size:var(--l);line-height:1.15;letter-spacing:-.025em;max-width:20em}
 .about .lead em{font-style:normal;color:var(--red)}
@@ -137,15 +138,17 @@ body.ready .ul{background-size:100% .11em}
 .cell .im{position:relative;display:block;overflow:hidden;aspect-ratio:808/632;background:#e6e5e1}
 .cell .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .cell .im img.on{opacity:1}
-.cell:hover .im img{transform:scale(1.04)}
+@media(hover:hover){.cell:hover .im img{transform:scale(1.04)}}
 .cell .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 14px 16px}
 .cell h3{font-size:var(--m);line-height:1.2;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
 .cell .ar{transition:transform .3s,color .2s}
-.cell:hover h3,.cell:hover .ar{color:var(--red)}
-.cell:hover .ar{transform:translateX(4px)}
+@media(hover:hover){.cell:hover h3,.cell:hover .ar{color:var(--red)}}
+@media(hover:hover){.cell:hover .ar{transform:translateX(4px)}}
 
 /* trail */
 .trail{position:relative;height:78vh;min-height:520px;display:grid;place-items:center;overflow:hidden;text-align:center;touch-action:pan-y}
+@media(hover:none){.trail .cur-hint{display:none}}
+@media(max-width:900px){.trail{height:auto;min-height:0;padding:96px var(--gut)}}
 .trail .st{display:grid;justify-items:center;gap:16px;max-width:620px;position:relative;z-index:1;pointer-events:none}
 .trail .chip{position:absolute;z-index:2;pointer-events:none;white-space:nowrap;transform:translate(-50%,-50%);animation:fade 1.1s forwards}
 .chip.k{background:var(--ink);color:#fff}.chip.r{background:var(--red);color:#fff}.chip.w{background:#fff;border:1px solid var(--ink)}.chip.g{background:var(--cell)}
@@ -242,7 +245,7 @@ body.ready .ul{background-size:100% .11em}
   #pct{grid-column:1/5;justify-self:start;margin-top:12px}
   #intro .row .hide{display:none}
 }
-@media(max-width:520px){.cells{grid-template-columns:1fr}#intro .row{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cells{grid-template-columns:1fr 1fr}.cell .cap{padding:10px 12px 12px}.cell h3{font-size:var(--s);white-space:normal}.cell .ar{display:none}#intro .row{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -312,7 +315,7 @@ body.ready .ul{background-size:100% .11em}
   <div class="st">
     <span class="mono"><span class="tag red">Enfoque</span></span>
     <p class="l" id="enf">Cada pieza parte de una idea clara, una forma precisa y un detalle que se recuerda.</p>
-    <span class="mono soft">Mové el cursor</span>
+    <span class="mono soft cur-hint">Mové el cursor</span>
   </div>
 </section>
 
