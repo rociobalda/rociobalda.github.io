@@ -390,6 +390,13 @@ let WA='5491124686955',MAIL='rociobaldassarre3@gmail.com';
 /* intro */
 const intro=$('#intro');
 let seen=false;try{seen=sessionStorage.getItem('intro-visto')==='1'}catch{}
+/* always open at the top, on the projects; in-page links scroll without touching the address */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');
+  if(h.length<2)return;const t=document.querySelector(h);if(!t)return;e.preventDefault();
+  t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 const done=()=>{if(intro.classList.contains('out'))return;intro.classList.add('out');setTimeout(()=>document.body.classList.add('ready'),350);document.body.classList.remove('lock');
   try{sessionStorage.setItem('intro-visto','1')}catch{};setTimeout(()=>intro.classList.add('gone'),1000)};
 if(seen){intro.classList.add('gone');requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')))}
