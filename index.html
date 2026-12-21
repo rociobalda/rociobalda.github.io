@@ -364,7 +364,7 @@ body.ready .ul{background-size:100% .11em}
     <span class="mono soft" id="p-meta"></span>
     <h2 id="p-title" class="xl"></h2>
     <div class="desc"><p id="p-desc"></p><div class="more" id="p-more"></div>
-      <div class="acts mono"><a id="p-link" href="#" class="hit"><span class="box">Ver en Behance ↗</span></a></div>
+      <div class="acts mono"><a id="p-link" href="#" class="hit" target="_blank" rel="noopener"><span class="box">Ver en Behance ↗</span></a></div>
     </div>
   </div>
   <div class="sheet" id="strip"></div>
@@ -570,7 +570,7 @@ const openP=(i,sc)=>{
   $('#p-more').innerHTML=[['Desafío',w.ds],['Idea',w.id],['Resultado',w.rs]].filter(x=>x[1]).map(([k,v])=>`<div><span class="mono soft">${k}</span><p>${esc(v)}</p></div>`).join('');
   $('#p-title').textContent=w.t;
   const ok=/^https:\/\//.test(w.u||'');$('#p-link').hidden=!ok;if(ok)$('#p-link').href=w.u;
-  $('#p-link .box').textContent=/behance\.net/.test(w.u||'')?'Ver en Behance ↗':'Ver proyecto ↗';
+  $('#p-link .box').textContent=/behance\.net/.test(w.u||'')?'Ver en Behance ↗':/clarin\.com/.test(w.u||'')?'Ver la nota en Clarín ↗':'Ver proyecto ↗';
   strip.innerHTML=w.imgs.map((s,j)=>`<img src="${esc(s)}" alt="${esc(w.t)}, imagen ${j+1}" loading="${j<3?'eager':'lazy'}">`).join('');
   P.scrollTop=0;$('#p-back').focus();
 };
