@@ -54,22 +54,6 @@
       ]
     },
     {
-      "titulo": "Casa Rafael",
-      "categoria": "Diseño web y UX",
-      "fecha": "",
-      "descripcion": "Diseño UX/UI del sitio de Casa Rafael, un espacio de La Boca que acompaña a chicos y adolescentes a través del arte. Prototipo en Figma con versión desktop y mobile: home, compromiso, actividades y formulario de contacto.",
-      "disciplinas": "",
-      "herramientas": "",
-      "link": "https://www.figma.com/proto/Kp4RoNo4R7dmIdbXaFDfa1/Casa-Rafael?node-id=444-421&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=444%3A751&show-proto-sidebar=1",
-      "portada": "img/p8_cover.jpg",
-      "imagenes": [
-        "img/w8_0.jpg",
-        "img/w8_2.jpg",
-        "img/w8_1.jpg",
-        "img/w8_3.jpg"
-      ]
-    },
-    {
       "titulo": "Revista Pintando Futuros",
       "categoria": "Editorial",
       "fecha": "Julio 2025",
@@ -129,6 +113,22 @@
       "disciplinas": "Diseño gráfico",
       "herramientas": "Illustrator, Photoshop",
       "link": "https://www.behance.net/gallery/216916875/Inmobiliaria-Stopello-Branding"
+    },
+    {
+      "titulo": "Casa Rafael",
+      "categoria": "Diseño web y UX",
+      "fecha": "",
+      "descripcion": "Diseño UX/UI del sitio de Casa Rafael, un espacio de La Boca que acompaña a chicos y adolescentes a través del arte. Prototipo en Figma con versión desktop y mobile: home, compromiso, actividades y formulario de contacto.",
+      "disciplinas": "",
+      "herramientas": "",
+      "link": "https://www.figma.com/proto/Kp4RoNo4R7dmIdbXaFDfa1/Casa-Rafael?node-id=444-421&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=444%3A751&show-proto-sidebar=1",
+      "portada": "img/p8_cover.jpg",
+      "imagenes": [
+        "img/w8_0.jpg",
+        "img/w8_2.jpg",
+        "img/w8_1.jpg",
+        "img/w8_3.jpg"
+      ]
     },
     {
       "titulo": "Demoliendo Hoteles",
