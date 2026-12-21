@@ -75,12 +75,12 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 #intro .ifoot{position:relative;display:flex;justify-content:space-between;align-items:center}
 
 /* stack of projects */
-#inicio{position:relative;height:calc(var(--n,7)*26vh + 100vh)}
-.pin{cursor:pointer;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1400px;perspective-origin:50% 45%}
-.deck{--cw:min(44vw,620px,calc((100svh - 250px)*1.28));position:absolute;left:50%;top:53%;width:var(--cw);aspect-ratio:808/632;margin-left:calc(var(--cw)/-2);transform:translateY(-50%)}
-.deck .c{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform,opacity;cursor:pointer;background:var(--cell)}
+#inicio{position:relative}
+.pin{cursor:pointer;position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;touch-action:pan-y}
+.deck{--cw:min(38vw,560px,calc((100svh - 300px)*1.28));position:absolute;left:50%;top:54%;width:var(--cw);aspect-ratio:808/632;margin-left:calc(var(--cw)/-2);transform:translateY(-50%)}
+.deck .c{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform,opacity;cursor:pointer;background:var(--cell);box-shadow:0 26px 50px -34px rgba(0,0,0,.4);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s ease,box-shadow .5s ease}
 .deck .c img{width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
-.deck .c.on{box-shadow:0 40px 70px -40px rgba(0,0,0,.45)}
+.deck .c.on{box-shadow:0 44px 80px -40px rgba(0,0,0,.5)}
 .hl{position:absolute;left:var(--gut);top:88px;width:min(24vw,330px);display:grid;gap:14px}
 .hl,.now{z-index:2}
 .ul{background:linear-gradient(var(--red),var(--red)) 0 100%/0 .11em no-repeat;padding-bottom:.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.4s cubic-bezier(.65,0,.35,1) .7s}
@@ -90,19 +90,15 @@ body.ready .hero-t .ln{opacity:1;transform:none}
 body.ready .ul{background-size:100% .11em}
 @media(prefers-reduced-motion:reduce){.hero-t .ln{opacity:1;transform:none}.ul{background-size:100% .11em}}
 .now{position:absolute;left:var(--gut);right:var(--gut);bottom:18px;display:flex;align-items:center;justify-content:flex-end;gap:24px}
+.now .hint{display:none}
+@media(hover:none){.now .hint{display:inline}}
 .now .lab{display:flex;align-items:baseline;gap:12px;text-align:right;max-width:40vw;background:#fff;padding:7px 12px}
 .now .lab .t{font:500 var(--s)/1.2 var(--sans);letter-spacing:0;transition:color .2s}
 .pin:hover .now .lab .t{color:var(--red)}
 .now .ctl{display:flex;align-items:center;gap:0}
-.now .skip{white-space:nowrap}
-@media(max-width:520px){.now .skip .lg{display:none}}
-.now .skip:hover .box{background:var(--ink);color:#fff;border-color:var(--ink)}
 .ticks{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:4px}
 .ticks i{width:14px;height:2px;background:var(--line);transition:background .3s,width .3s}
 .ticks i.on{background:var(--red);width:28px}
-.scroll{position:absolute;right:var(--gut);top:50%;writing-mode:vertical-rl;display:flex;align-items:center;gap:10px}
-.scroll i{display:block;width:1px;height:60px;background:var(--line);position:relative;overflow:hidden}
-.scroll i::after{content:"";position:absolute;left:0;top:-30%;width:1px;height:30%;background:var(--red);animation:drop 1.8s infinite cubic-bezier(.6,0,.4,1)}
 @keyframes drop{to{top:100%}}
 
 /* about */
@@ -226,11 +222,11 @@ body.ready .ul{background-size:100% .11em}
 @media(max-width:900px){
   .top{grid-template-columns:1fr auto}
   .top .nav{display:none}
-  .deck{--cw:min(80vw,calc((100svh - 300px)*1.28));top:55%}
+  .deck{--cw:min(78vw,calc((100svh - 330px)*1.28));top:51%}
   .hl{width:auto;right:var(--gut);top:56px;gap:8px;background:#fff;padding:12px 0}
   .now{background:#fff;padding-top:10px;bottom:0;padding-bottom:14px}
   .hl .l{font-size:22px;line-height:1.34}
-  .scroll,.ticks{display:none}
+  .ticks{bottom:96px}
   .now{justify-content:space-between;align-items:center}
   .now .lab{max-width:none;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:0}
   .about .lft,.about .rgt{grid-column:1/5}
@@ -286,14 +282,11 @@ body.ready .ul{background-size:100% .11em}
       <span class="mono"><span class="tag red" id="h-tag">Diseñadora gráfica</span></span>
       <p class="l hero-t"><span class="ln" id="h-ln">Diseño <span class="ul">marcas, publicaciones y afiches</span> desde Buenos Aires.</span></p>
     </div>
-    <span class="scroll mono soft">Scrolleá <i></i></span>
     <div class="deck" id="deck"></div>
     <div class="ticks" id="ticks" aria-hidden="true"></div>
     <div class="now">
       <button type="button" class="lab" id="s-open"><span class="t" id="s-title"></span><span class="mono soft" id="s-meta"></span></button>
-      <div class="ctl mono">
-        <a href="#sobre-mi" class="hit skip"><span class="box">Saltar<span class="lg"> proyectos</span> ↓</span></a>
-      </div>
+      <span class="hint mono soft" aria-hidden="true">← Deslizá →</span>
     </div>
   </div>
 </section>
@@ -459,44 +452,51 @@ let works=[], scope='Todos', cur=-1;
 const yr=w=>(w.y||'').split(' ').pop();
 
 /* stack */
-const sec=$('#inicio'),deck=$('#deck');
+const deck=$('#deck');
 let cards=[],pos=0,active=-1;
-const metrics=()=>{const top=sec.getBoundingClientRect().top+scrollY;return{top,len:Math.max(1,sec.offsetHeight-innerHeight)}};
+const narrow=()=>innerWidth<900;
+/* horizontal fan: the active card faces front, the others lean back on each side */
 const place=()=>{
   const n=works.length;if(!n)return;
-  const {top,len}=metrics();
-  pos=Math.max(0,Math.min(1,(scrollY-top)/len))*(n-1);
-  const h=deck.offsetHeight;
-  cards.forEach((c,i)=>{const d=i-pos,ad=Math.abs(d);
-    if(ad>3.6){c.style.visibility='hidden';return}
-    c.style.visibility='visible';
-    c.style.transform=`perspective(1400px) translate3d(0,${d*h*.66}px,${-ad*200}px) rotateX(${-d*24}deg)`;
-    c.style.opacity=String(Math.max(0,1-Math.max(0,ad-1.4)*.6));
-    c.style.zIndex=String(100-Math.round(ad*10))});
-  const k=Math.round(pos);
-  if(k!==active){active=k;const w=works[k];
-    cards.forEach((c,i)=>c.classList.toggle('on',i===k));
-    $('#s-meta').textContent=w.c||'';
-    $('#s-title').textContent=w.t;
-    [...$('#ticks').children].forEach((t,i)=>t.classList.toggle('on',i===k))}
+  const cw=deck.offsetWidth,nw=narrow();
+  cards.forEach((c,i)=>{const d=i-pos,ad=Math.abs(d),sg=Math.sign(d);
+    if(ad>(nw?2:3)){c.style.opacity='0';c.style.pointerEvents='none'}else{c.style.opacity='1';c.style.pointerEvents=''}
+    const x=ad?sg*(cw*(nw?.40:.58)+(ad-1)*cw*(nw?.10:.21)):0;
+    c.style.transform=`perspective(1600px) translate3d(${x}px,0,${ad?-160-ad*90:0}px) rotateY(${ad?-sg*(nw?32:40):0}deg)`;
+    c.style.zIndex=String(100-ad*10)});
+  const w=works[pos];
+  cards.forEach((c,i)=>c.classList.toggle('on',i===pos));
+  $('#s-meta').textContent=w.c||'';
+  $('#s-title').textContent=w.t;
+  [...$('#ticks').children].forEach((t,i)=>t.classList.toggle('on',i===pos));
 };
-const goTo=k=>{const n=works.length;k=Math.max(0,Math.min(n-1,k));const {top,len}=metrics();
-  scrollTo({top:top+(n>1?k/(n-1):0)*len+1,behavior:still?'auto':'smooth'})};
-let raf=0;addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(place)},{passive:true});
+const setActive=k=>{const n=works.length;if(!n)return;k=Math.max(0,Math.min(n-1,k));if(k===pos&&active===k)return;pos=active=k;place()};
 addEventListener('resize',()=>requestAnimationFrame(place));
-$('.pin').addEventListener('click',e=>{if(e.target.closest('button,a'))return;
+const pin=$('.pin');
+/* mouse: the card under the cursor's column comes forward */
+pin.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!works.length)return;
+  const r=pin.getBoundingClientRect(),g=innerWidth*.08,t=(e.clientX-r.left-g)/(r.width-2*g);
+  setActive(Math.floor(Math.max(0,Math.min(.9999,t))*works.length))});
+/* touch: swipe sideways */
+let sx=null,sy=0,swiped=false;
+pin.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;sx=e.clientX;sy=e.clientY;swiped=false});
+pin.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){swiped=true;setActive(active-Math.sign(dx))}});
+pin.addEventListener('pointercancel',()=>{sx=null});
+addEventListener('keydown',e=>{if(P.classList.contains('open')||scrollY>innerHeight*.6)return;
+  if(e.key==='ArrowRight')setActive(active+1);else if(e.key==='ArrowLeft')setActive(active-1)});
+pin.addEventListener('click',e=>{if(e.target.closest('button,a'))return;if(swiped){swiped=false;return}
   const c=e.target.closest('.c');const i=c?+c.dataset.i:active;
-  if(i!==active&&Math.abs(i-pos)>.6)goTo(i);else if(active>=0)openP(active,'Todos')});
+  if(i!==active)setActive(i);else if(active>=0)openP(active,'Todos')});
 $('#s-open').addEventListener('click',()=>active>=0&&openP(active,'Todos'));
 
 /* index */
 const build=()=>{
   works=base;
-  sec.style.setProperty('--n',works.length);
   deck.innerHTML=works.map((w,i)=>`<div class="c" data-i="${i}" data-cur="Ver"><img src="${esc(w.cover)}" alt="${esc(w.t)}"></div>`).join('');
   cards=[...deck.children];
   $('#ticks').innerHTML='<i></i>'.repeat(works.length);
-  active=-1;place();
+  pos=0;active=0;place();
 };
 /* a discipline cell opens its chosen project (or the first of its category); Anterior/Siguiente then stay in that category */
 /* discipline cells: images change on their own, faster while hovered */
