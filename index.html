@@ -206,6 +206,13 @@ body.ready .ul{background-size:100% .11em}
 .phead .acts a:hover .box{background:var(--ink);color:#fff;border-color:var(--ink)}
 .sheet{width:var(--pw);margin:0 auto;padding-bottom:clamp(60px,10vh,120px)}
 .sheet>img{display:block;width:100%;height:auto;background:var(--cell)}
+.rel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,64px);background:#fdfdfb;padding-right:clamp(20px,5vw,80px)}
+.rel>img{display:block;width:100%;height:auto}
+.rel-a{display:grid;gap:16px;justify-items:start;max-width:30em}
+.rel-a p{margin:0;font-size:clamp(18px,1.7vw,26px);line-height:1.3}
+.rel-b{display:inline-flex;align-items:center;gap:10px;background:var(--ink,#111);color:#fff;border:0;padding:14px 20px;cursor:pointer;font:inherit;transition:background .2s}
+.rel-b:hover,.rel-b:focus-visible{background:var(--red)}
+@media (max-width:900px){.rel{grid-template-columns:1fr;padding:0 0 clamp(28px,6vw,48px)}.rel-a{padding:0 var(--gut,20px)}}
 /* live devices: the design scrolls inside the screens */
 .live{display:flex;justify-content:center;align-items:flex-end;gap:clamp(24px,4vw,64px);padding:clamp(40px,7vh,90px) 0 clamp(18px,3vh,30px)}
 .lap{flex:0 1 74%;min-width:0}
@@ -595,6 +602,11 @@ const openP=(i,sc)=>{
   if(w.sd||w.sm){const live=document.createElement('div');live.className='live-wrap';
     live.innerHTML=`<div class="live">${w.sd?`<div class="lap"><div class="lid"><div class="scr" tabindex="0" aria-label="${esc(w.t)}: versión escritorio, scrolleable"><img src="${esc(w.sd)}" alt="${esc(w.t)}, página completa en escritorio"></div></div><div class="hinge"></div><div class="base"></div></div>`:''}${w.sm?`<div class="ph"><div class="body"><div class="scr" tabindex="0" aria-label="${esc(w.t)}: versión celular, scrolleable"><img src="${esc(w.sm)}" alt="${esc(w.t)}, página completa en celular"></div></div></div>`:''}</div><span class="live-hint mono soft">↕ Scrolleá dentro de ${w.sd&&w.sm?'las pantallas':'la pantalla'}</span>`;
     strip.children[0]?strip.children[0].after(live):strip.append(live)}
+  if(w.wi){const im=[...strip.querySelectorAll(':scope>img')].find(i=>i.getAttribute('src')===w.wi),ti=works.findIndex(x=>x.t===w.wp);
+    if(im&&ti>=0&&ti!==i){const r=document.createElement('div');r.className='rel';im.replaceWith(r);r.append(im);
+      const a=document.createElement('div');a.className='rel-a';
+      a.innerHTML=`<span class="mono soft">Diseño web</span>${w.wt?`<p>${esc(w.wt)}</p>`:''}<button type="button" class="rel-b mono">Ver el proyecto web →</button>`;
+      a.querySelector('button').addEventListener('click',()=>openP(ti,'Todos'));r.append(a)}}
   P.scrollTop=0;$('#p-back').focus();
 };
 const closeP=()=>{P.classList.remove('open');document.body.classList.remove('lock');lastFocus?.focus?.()};
@@ -607,7 +619,7 @@ addEventListener('keydown',e=>{if(!P.classList.contains('open'))return;
 (async()=>{
   try{site=await load('content/sitio.json')}catch{}
   try{base=((await load('content/proyectos.json')).proyectos||[]).map(x=>({t:x.titulo||'Sin título',c:x.categoria||'',y:x.fecha||'',d:x.descripcion||'',ds:(x.desafio||'').trim(),id:(x.idea||'').trim(),rs:(x.resultado||'').trim(),sd:src(x.scroll_desktop||''),sm:src(x.scroll_mobile||''),f:x.disciplinas||'',to:x.herramientas||'',
-    u:x.link||'',cover:src(x.portada||(x.imagenes||[])[0]),imgs:(x.imagenes||[]).map(src).filter(Boolean)})).filter(w=>w.cover)}catch{}
+    u:x.link||'',wi:src(x.web_imagen||''),wp:(x.web_proyecto||'').trim(),wt:(x.web_texto||'').trim(),cover:src(x.portada||(x.imagenes||[])[0]),imgs:(x.imagenes||[]).map(src).filter(Boolean)})).filter(w=>w.cover)}catch{}
   apply();animAbout();build();
 })();
 

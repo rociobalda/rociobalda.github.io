@@ -30,6 +30,9 @@ content:
           - { name: disciplinas, label: Disciplinas, type: string }
           - { name: herramientas, label: Herramientas, type: string }
           - { name: link, label: Link externo (Behance, opcional), type: string }
+          - { name: web_imagen, label: "Web: imagen que lleva el botón al proyecto web (opcional)", type: image }
+          - { name: web_proyecto, label: "Web: título exacto del proyecto web al que lleva (opcional)", type: string }
+          - { name: web_texto, label: "Web: texto al lado del botón (opcional)", type: text }
 
   - name: sitio
     label: Textos del sitio

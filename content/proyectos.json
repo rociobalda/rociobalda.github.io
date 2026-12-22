@@ -46,10 +46,10 @@
       "disciplinas": "Branding, identidad visual",
       "herramientas": "",
       "link": "",
-      "portada": "img/p10_logo.jpg",
+      "portada": "img/p10_logo2.jpg",
       "imagenes": [
         "img/w10_0.jpg",
-        "img/w10_1b.gif",
+        "img/w10_1c.gif",
         "img/w10_2.jpg",
         "img/w10_3b.gif",
         "img/w10_4b.jpg",
@@ -57,11 +57,15 @@
         "img/w10_6.jpg",
         "img/w10_7b.jpg",
         "img/w10_8b.jpg",
-        "img/w10_9.jpg",
-        "img/w10_10.jpg",
-        "img/w10_11.jpg",
-        "img/w10_12.jpg"
-      ]
+        "img/w10_9b.jpg",
+        "img/w10_10b.jpg",
+        "img/w10_11b.jpg",
+        "img/w10_11c.jpg",
+        "img/w10_12b.jpg"
+      ],
+      "web_imagen": "img/w10_12b.jpg",
+      "web_proyecto": "Novedades",
+      "web_texto": "La identidad también se aplicó al sitio web del vivero: portada, catálogo de ejemplares, historia y contacto."
     },
     {
       "titulo": "Portadas para Clarín",
@@ -173,18 +177,6 @@
       ],
       "scroll_desktop": "img/s8_desk.jpg",
       "scroll_mobile": "img/s8_mob.jpg"
-    },
-    {
-      "titulo": "Demoliendo Hoteles",
-      "categoria": "Afiches",
-      "fecha": "Abril 2025",
-      "portada": "img/p6_cover.jpg",
-      "imagenes": [
-        "img/w6_0.jpg"
-      ],
-      "descripcion": "Afiche tipográfico inspirado en la canción «Demoliendo hoteles».",
-      "disciplinas": "Diseño gráfico, ilustración",
-      "link": "https://www.behance.net/gallery/224696263/Afiche-Tipografico-Demoliendo-Hoteles"
     },
     {
       "titulo": "Abuelas de Plaza de Mayo",
