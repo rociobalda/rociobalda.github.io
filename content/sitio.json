@@ -47,6 +47,10 @@
         "img/w3_4.jpg",
         "img/w0_22.jpg",
         "img/w3_7.jpg"
+      ],
+      "proyectos": [
+        "Rebranding MNAD",
+        "The Wine Club"
       ]
     },
     {
@@ -61,6 +65,10 @@
         "img/w1_3c.jpg",
         "img/w4_2.jpg",
         "img/w1_5.jpg"
+      ],
+      "proyectos": [
+        "Revista Pintando Futuros",
+        "Abuelas de Plaza de Mayo"
       ]
     },
     {
@@ -74,6 +82,11 @@
         "img/w4_0.jpg",
         "img/w0_26.jpg",
         "img/p7_cover.jpg"
+      ],
+      "proyectos": [
+        "Demoliendo Hoteles",
+        "Portadas para Clarín",
+        "Abuelas de Plaza de Mayo"
       ]
     },
     {
@@ -88,6 +101,9 @@
         "img/w2_6.jpg",
         "img/w2_7.jpg",
         "img/w2_5.jpg"
+      ],
+      "proyectos": [
+        "Stopello Propiedades"
       ]
     },
     {
@@ -102,6 +118,10 @@
         "img/w9_1.jpg",
         "img/w8_1.jpg",
         "img/w9_2.jpg"
+      ],
+      "proyectos": [
+        "Casa Rafael",
+        "Novedades"
       ]
     }
   ],
