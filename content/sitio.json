@@ -37,7 +37,7 @@
   "disciplinas": [
     {
       "titulo": "Branding e identidad",
-      "descripcion": "Logotipos, paletas y sistemas visuales completos.",
+      "descripcion": "Logotipos, paletas y sistemas visuales, con sus aplicaciones: papelería, cartelería y redes sociales.",
       "imagen": "img/w0_18.jpg",
       "categoria": "Branding",
       "proyecto": "Rebranding MNAD",
@@ -47,10 +47,6 @@
         "img/w3_4.jpg",
         "img/w0_22.jpg",
         "img/w3_7.jpg"
-      ],
-      "proyectos": [
-        "Rebranding MNAD",
-        "The Wine Club"
       ]
     },
     {
@@ -65,10 +61,6 @@
         "img/w1_3c.jpg",
         "img/w4_2.jpg",
         "img/w1_5.jpg"
-      ],
-      "proyectos": [
-        "Revista Pintando Futuros",
-        "Abuelas de Plaza de Mayo"
       ]
     },
     {
@@ -82,28 +74,6 @@
         "img/w4_0.jpg",
         "img/w0_26.jpg",
         "img/p7_cover.jpg"
-      ],
-      "proyectos": [
-        "Demoliendo Hoteles",
-        "Portadas para Clarín",
-        "Abuelas de Plaza de Mayo"
-      ]
-    },
-    {
-      "titulo": "Material corporativo",
-      "descripcion": "Tarjetas, carteles, key visuals y piezas para redes sociales.",
-      "imagen": "img/w2_4.jpg",
-      "categoria": "Branding",
-      "proyecto": "Stopello Propiedades",
-      "imagenes": [
-        "img/w2_4.jpg",
-        "img/w2_3.jpg",
-        "img/w2_6.jpg",
-        "img/w2_7.jpg",
-        "img/w2_5.jpg"
-      ],
-      "proyectos": [
-        "Stopello Propiedades"
       ]
     },
     {
@@ -118,10 +88,6 @@
         "img/w9_1.jpg",
         "img/w8_1.jpg",
         "img/w9_2.jpg"
-      ],
-      "proyectos": [
-        "Casa Rafael",
-        "Novedades"
       ]
     }
   ],

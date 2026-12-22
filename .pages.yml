@@ -62,7 +62,6 @@ content:
         fields:
           - { name: titulo, label: Título, type: string }
           - { name: descripcion, label: Descripción, type: text }
-          - { name: proyectos, label: "Proyectos de esta disciplina (título exacto, en orden)", type: string, list: true }
       - { name: enfoque, label: Frase de la sección Enfoque, type: text }
       - { name: contacto_titulo, label: "Contacto: título en rojo", type: string }
       - { name: email, label: Email de contacto, type: string }
