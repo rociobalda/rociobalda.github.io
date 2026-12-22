@@ -78,9 +78,9 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 #inicio{position:relative}
 .pin{cursor:pointer;position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;touch-action:pan-y}
 .deck{--cw:min(38vw,560px,calc((100svh - 300px)*1.28));position:absolute;left:50%;top:54%;width:var(--cw);aspect-ratio:808/632;margin-left:calc(var(--cw)/-2);transform:translateY(-50%)}
-.deck .c{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform,opacity;cursor:pointer;background:var(--cell);box-shadow:0 26px 50px -34px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .5s ease,box-shadow .45s ease}
+.deck .c{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform,opacity;cursor:pointer;background:var(--cell);overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 26px 50px -34px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),opacity .5s ease,box-shadow .45s ease}
 .deck .c img{width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
-.deck .c.on{box-shadow:0 44px 80px -40px rgba(0,0,0,.5)}
+.deck .c.on{box-shadow:0 0 0 1px rgba(0,0,0,.06),0 44px 80px -40px rgba(0,0,0,.5)}
 .hl{position:absolute;left:var(--gut);top:88px;width:min(24vw,330px);display:grid;gap:14px}
 .hl,.now{z-index:2}
 .ul{background:linear-gradient(var(--red),var(--red)) 0 100%/0 .11em no-repeat;padding-bottom:.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.4s cubic-bezier(.65,0,.35,1) .7s}
@@ -499,15 +499,16 @@ const place=()=>{
   if(nw)cards.forEach((c,i)=>{const d=i-pos,ad=Math.abs(d),sg=Math.sign(d);
     if(ad>2){c.style.opacity='0';c.style.pointerEvents='none'}else{c.style.opacity='1';c.style.pointerEvents=''}
     const x=ad?sg*(cw*.40+(ad-1)*cw*.10):0;
-    c.style.transformOrigin='50% 50%';c.style.boxShadow='';
+    c.style.transformOrigin='50% 50%';c.style.boxShadow='';c.style.inset='';c.style.width='';c.style.height='';
     c.style.transform=`perspective(1600px) translate3d(${x}px,0,${ad?-160-ad*90:0}px) rotateY(${ad?-sg*32:0}deg)`;
     c.style.zIndex=String(100-ad*10)});
-  else{const g=geo();cards.forEach((c,i)=>{const d=i-pos,ad=Math.abs(d);
-    c.style.opacity='1';c.style.pointerEvents='';
-    c.style.transformOrigin=d<0?'0 50%':d>0?'100% 50%':'50% 50%';
-    c.style.transform=`translate3d(${g.L+i*g.s}px,${ad?0:-14}px,0) scale(${ad?.9:1})`;
-    c.style.boxShadow=d<0?'-18px 0 26px -18px rgba(0,0,0,.45)':d>0?'18px 0 26px -18px rgba(0,0,0,.45)':'';
-    c.style.zIndex=String(100-ad)})}
+  else{const g=geo(),H=deck.offsetHeight,gap=Math.min(14,g.s*.12);cards.forEach((c,i)=>{const d=i-pos,ad=Math.abs(d);
+    /* separate strips: the active card full size, the rest as spaced slices of their cover */
+    const x=d<=0?g.L+i*g.s:g.L+pos*g.s+g.cw+gap+(d-1)*g.s,w=ad?g.s-gap:g.cw,h=ad?H*.82:H;
+    c.style.opacity='1';c.style.pointerEvents='';c.style.inset='0 auto auto 0';
+    c.style.transformOrigin='50% 50%';c.style.width=w+'px';c.style.height=h+'px';
+    c.style.transform=`translate3d(${d<0?x:d>0?x:x}px,${ad?(H-h)/2:-14}px,0)`;
+    c.style.boxShadow='';c.style.zIndex=String(100-ad)})}
   const w=works[pos];
   cards.forEach((c,i)=>c.classList.toggle('on',i===pos));
   $('#s-meta').textContent=w.c||'';
