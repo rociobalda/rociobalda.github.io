@@ -59,8 +59,8 @@
         "img/w10_8b.jpg",
         "img/w10_9b.jpg",
         "img/w10_10b.jpg",
-        "img/w10_11b.jpg",
-        "img/w10_11c.jpg",
+        "img/w10_11d.jpg",
+        "img/w10_11e.jpg",
         "img/w10_12b.jpg"
       ],
       "web_imagen": "img/w10_12b.jpg",
@@ -116,27 +116,6 @@
         "img/w9_3.jpg"
       ],
       "scroll_desktop": "img/s9_desk.jpg"
-    },
-    {
-      "titulo": "The Wine Club",
-      "categoria": "Branding",
-      "fecha": "Enero 2025",
-      "portada": "img/p3_cover.jpg",
-      "imagenes": [
-        "img/w3_logo.jpg",
-        "img/w3_0.jpg",
-        "img/The Wine Club animacion 1920x1080 (1).gif",
-        "img/w3_3.jpg",
-        "img/w3_5.jpg",
-        "img/Mesa de trabajo 1 copia 2.jpg",
-        "img/w3_6.jpg",
-        "img/w3_4.jpg",
-        "img/w3_7.jpg"
-      ],
-      "descripcion": "Identidad para un restaurante y club de vinos: logotipo, paleta en tonos borgoña, tarjetas y afiche con ilustración a línea.",
-      "disciplinas": "Diseño gráfico",
-      "herramientas": "Illustrator",
-      "link": "https://www.behance.net/gallery/218032463/The-Wine-Cub-Branding"
     },
     {
       "titulo": "Stopello Propiedades",
