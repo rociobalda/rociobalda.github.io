@@ -231,6 +231,11 @@ body.ready .ul{background-size:100% .11em}
 .ph .scr{aspect-ratio:.46;border-radius:12%/5.6%}
 .ph .scr img{margin-top:11%}
 .live-wrap{position:relative}
+.ip{position:relative}.ip:not(.on){display:none}
+.ip .ov{position:absolute;left:0;width:100%;opacity:0;transition:opacity .55s cubic-bezier(.3,.7,.3,1);pointer-events:none}
+.ip .ov:has(+.hs:hover),.ip .ov:has(+.hs.act),.ip .ov:has(+.hs:focus-visible){opacity:1}
+.ip .hs{position:absolute;padding:0;border:0;background:none;cursor:pointer;border-radius:40px;-webkit-tap-highlight-color:transparent}
+.ip .hs:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .live-hint{display:block;text-align:center;padding-bottom:clamp(40px,7vh,90px)}
 .live .lap,.live .ph{filter:drop-shadow(0 30px 30px rgba(0,0,0,.14))}
 @media(max-width:700px){.live{flex-direction:column;align-items:center}.lap{flex:none;width:100%}.ph{flex:none;width:58%}}
@@ -449,6 +454,25 @@ else{
 
 /* content lives in content/sitio.json and content/proyectos.json, edited from the panel */
 const src=v=>String(v||'').replace(/^\/+/,'');
+/* interactive mockups: hover states recorded from the Figma prototypes */
+const INTER={'img/s9_desk2.jpg':{hint:'↕ Scrolleá · pasá el mouse por las cards y entrá a Florales',pages:[
+  {src:'img/s9_desk2.jpg',w:1440,h:4433,hs:[
+    {x:130,y:1315,w:400,h:640,l:'Florales: ver la categoría',ov:['img/s9_h_florales.jpg',1299,780],go:1},
+    {x:538,y:1315,w:374,h:640,l:'Plantas',ov:['img/s9_h_plantas.jpg',1299,780]},
+    {x:918,y:1315,w:448,h:640,l:'Frutales',ov:['img/s9_h_frutales.jpg',1299,780]}]},
+  {src:'img/s9_flo.jpg',w:1440,h:4188,hs:[
+    {x:10,y:10,w:250,h:60,l:'Volver al inicio',go:0},
+    {x:587,y:2291,w:90,h:90,l:'Pétalos',ov:['img/s9_l_petalos.jpg',1900,904]},
+    {x:903,y:2101,w:90,h:90,l:'Estambres',ov:['img/s9_l_estambres.jpg',1900,904]},
+    {x:1147,y:2391,w:90,h:90,l:'Ovario',ov:['img/s9_l_ovario.jpg',1900,904]}]}]}};
+const pc=(a,b)=>(a/b*100).toFixed(3)+'%';
+const deskHTML=(w)=>{const c=INTER[w.sd];if(!c)return `<img src="${esc(w.sd)}" alt="${esc(w.t)}, página completa en escritorio">`;
+  return c.pages.map((p,i)=>`<div class="ip${i?'':' on'}"><img src="${esc(p.src)}" alt="${esc(w.t)}, ${i?'página de categoría':'página completa en escritorio'}" loading="${i?'lazy':'eager'}">${p.hs.map(h=>`${h.ov?`<img class="ov" src="${esc(h.ov[0])}" alt="" loading="lazy" style="top:${pc(h.ov[1],p.h)};height:${pc(h.ov[2],p.h)}">`:''}<button type="button" class="hs" aria-label="${esc(h.l)}" ${h.go!=null?`data-go="${h.go}"`:''} style="left:${pc(h.x,p.w)};top:${pc(h.y,p.h)};width:${pc(h.w,p.w)};height:${pc(h.h,p.h)}"></button>`).join('')}</div>`).join('')};
+const wireInter=(root)=>root.querySelectorAll('.scr').forEach(scr=>{
+  scr.addEventListener('click',e=>{const b=e.target.closest('.hs');if(!b)return;
+    if(b.dataset.go!=null){const ps=[...scr.querySelectorAll('.ip')],to=ps[+b.dataset.go];if(!to)return;
+      scr.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-in'}).onfinish=()=>{ps.forEach(p=>p.classList.toggle('on',p===to));scr.scrollTop=0;scr.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out'})}}
+    else{const on=!b.classList.contains('act');scr.querySelectorAll('.hs.act').forEach(x=>x.classList.remove('act'));b.classList.toggle('act',on)}})});
 const load=async f=>{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw new Error(f);return r.json()};
 let base=[],site={};
 const setT=(sel,v)=>{const el=$(sel);if(el&&v)el.textContent=v};
@@ -601,7 +625,7 @@ const openP=(i,sc)=>{
   {const fg=ok&&/figma\.com\/proto/.test(w.u);$('#p-link').classList.toggle('proto',fg);$('#p-cta').hidden=!fg;if(fg)$('#p-cta-a').href=w.u}
   strip.innerHTML=w.imgs.map((s,j)=>`<img src="${esc(s)}" alt="${esc(w.t)}, imagen ${j+1}" loading="${j<3?'eager':'lazy'}">`).join('');
   if(w.sd||w.sm){const live=document.createElement('div');live.className='live-wrap';
-    live.innerHTML=`<div class="live">${w.sd?`<div class="lap"><div class="lid"><div class="scr" tabindex="0" aria-label="${esc(w.t)}: versión escritorio, scrolleable"><img src="${esc(w.sd)}" alt="${esc(w.t)}, página completa en escritorio"></div></div><div class="hinge"></div><div class="base"></div></div>`:''}${w.sm?`<div class="ph"><div class="body"><div class="scr" tabindex="0" aria-label="${esc(w.t)}: versión celular, scrolleable"><img src="${esc(w.sm)}" alt="${esc(w.t)}, página completa en celular"></div></div></div>`:''}</div><span class="live-hint mono soft">↕ Scrolleá dentro de ${w.sd&&w.sm?'las pantallas':'la pantalla'}</span>`;
+    live.innerHTML=`<div class="live">${w.sd?`<div class="lap"><div class="lid"><div class="scr" tabindex="0" aria-label="${esc(w.t)}: versión escritorio, scrolleable">${deskHTML(w)}</div></div><div class="hinge"></div><div class="base"></div></div>`:''}${w.sm?`<div class="ph"><div class="body"><div class="scr" tabindex="0" aria-label="${esc(w.t)}: versión celular, scrolleable"><img src="${esc(w.sm)}" alt="${esc(w.t)}, página completa en celular"></div></div></div>`:''}</div><span class="live-hint mono soft">${INTER[w.sd]?INTER[w.sd].hint:`↕ Scrolleá dentro de ${w.sd&&w.sm?'las pantallas':'la pantalla'}`}</span>`;wireInter(live);
     strip.children[0]?strip.children[0].after(live):strip.append(live)}
   if(w.wi){const im=[...strip.querySelectorAll(':scope>img')].find(i=>i.getAttribute('src')===w.wi),ti=works.findIndex(x=>x.t===w.wp);
     if(im&&ti>=0&&ti!==i){const r=document.createElement('div');r.className='rel';im.replaceWith(r);r.append(im);
