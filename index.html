@@ -194,50 +194,76 @@ body.ready .ul{background-size:100% .09em}
   #intro .row .hide{display:none}
 }
 @media(max-width:520px){#intro .row{grid-template-columns:1fr 1fr}}
-/* ===== clean system: one label row per section, thin lines, lots of air ===== */
+/* ===== hierarchy system ===== */
 .top{display:flex;justify-content:space-between;align-items:center}
-.nav{display:flex;gap:clamp(16px,2.2vw,32px)}
+.nav{display:flex;align-items:center;gap:clamp(16px,2.2vw,32px)}
 .nav a{font:500 var(--xs)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:color .2s}
 .nav a:hover{color:var(--red)}
+.nav a.ct{background:var(--ink);color:#fff;padding:0 10px;height:26px;min-height:0;display:inline-flex;align-items:center;transition:background .2s}
+.nav a.ct:hover{background:var(--red);color:#fff}
 .hero{border-bottom:0;min-height:100vh;min-height:100svh}
-.hero .meta{color:var(--soft)}
-.hero .meta .lbl{color:var(--ink)}
-.sl{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;border-top:1px solid var(--ink);font:500 var(--xs)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.sl h2{font:inherit;margin:0}
-.sl span{color:var(--soft)}
-.pw{padding:clamp(80px,14vh,160px) var(--gut) 0}
-.hs{margin-top:0}
-.blk{padding:clamp(100px,18vh,200px) var(--gut) 0}
-.blk .bd{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);row-gap:clamp(32px,5vh,52px);margin-top:clamp(40px,7vh,80px)}
-.blk .bd>*{grid-column:5/13}
-.ds{font:400 clamp(34px,3.6vw,60px)/1.02 var(--serif);letter-spacing:-.025em;margin:0;max-width:16em}
-.ds .r{color:var(--red)}
-.about .lead{font-size:clamp(18px,1.45vw,22px);line-height:1.45;color:var(--ink);margin:0;max-width:30em}
-.about .lead em{font-style:normal;color:var(--red)}
-.facts{list-style:none;margin:0;padding:0}
-.facts>li{display:grid;grid-template-columns:repeat(8,1fr);column-gap:var(--gut);align-items:baseline;padding:16px 0;border-top:1px solid var(--line);font-size:var(--s)}
-.facts>li:last-child{border-bottom:1px solid var(--line)}
-.facts>li>:first-child{grid-column:1/3}.facts>li>:last-child{grid-column:3/9}
-.facts .k{font:500 var(--xs)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.facts ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 .35em}
-.facts ul li:not(:last-child)::after{content:","}
-.links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gut)}
-.links li{border-top:1px solid var(--line)}
-.links a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font:500 var(--xs)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:color .2s}
-.links a:hover{color:var(--red)}
-.links a[hidden]{display:none}
-#f-mail{display:none!important}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;padding:clamp(100px,18vh,200px) var(--gut) 24px;font:500 var(--xs)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+/* section header: big serif title + red index */
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--ink)}
+.sh h2{font:400 clamp(52px,7.4vw,128px)/.88 var(--serif);letter-spacing:-.03em;margin:0}
+.sh h2 sup{font:500 var(--xs)/1 var(--mono);color:var(--red);vertical-align:top;margin-left:10px;letter-spacing:.04em}
+.sh .ix{font:500 var(--xs)/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-align:right}
+.pw{padding:clamp(90px,15vh,170px) var(--gut) 0}
+/* gallery card caption */
+.pj-c{display:flex;gap:12px;align-items:baseline;margin-top:14px}
+.pj-c .n{font:500 var(--xs)/1 var(--mono);color:var(--red)}
+.pj-t{margin:0;font:600 13px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.02em;transition:color .3s}
+.pj-k{display:block;margin-top:6px;padding-left:calc(2ch + 12px);font:500 var(--xs)/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+/* about */
+.about{padding:clamp(110px,18vh,210px) var(--gut) clamp(90px,14vh,160px)}
+.ab{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);row-gap:clamp(44px,8vh,90px);margin-top:clamp(44px,8vh,88px)}
+.ab .st{grid-column:1/11;font:400 clamp(44px,6.2vw,108px)/.94 var(--serif);letter-spacing:-.03em;margin:0}
+.ab .st .caret{display:inline-block;width:.08em;height:.74em;background:var(--red);margin-left:.06em;vertical-align:-.02em;animation:blink 1s steps(1) infinite}
+.ab .lead{grid-column:1/7;align-self:end;font-size:var(--l);line-height:1.25;letter-spacing:-.02em;margin:0;max-width:22em}
+.ab .lead em{font-style:normal;color:var(--red)}
+.ab .num{grid-column:8/13;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;border-top:1px solid var(--ink);padding-top:16px}
+.ab .num b{font:400 clamp(110px,13vw,230px)/.8 var(--serif);letter-spacing:-.04em}
+.ab .num b sup{font-size:.36em;color:var(--red);vertical-align:top;margin-left:.04em}
+.ab .num>span{font:500 var(--xs)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-align:right;padding-bottom:.6em}
+.ab .clients{grid-column:1/13;display:grid;gap:14px}
+.ab .k{font:500 var(--xs)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.ab .k i{display:inline-block;width:6px;height:6px;background:var(--red);margin-right:8px;vertical-align:1px}
+.clients ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.clients li{display:flex;align-items:center;justify-content:center;height:clamp(96px,14vh,140px);padding:0 14px}
+.clients li+li{border-left:1px solid var(--line)}
+.clients img{max-width:70%;height:auto;filter:grayscale(1) contrast(1.15);opacity:.8;transition:filter .3s,opacity .3s}
+.clients li:hover img{filter:none;opacity:1}
+.clients .nm{font:500 var(--m)/1 var(--sans)}
+.ab .tl{grid-column:1/13;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.ab .tl .k{margin-right:10px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tools li{font:500 var(--xs)/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--ink);padding:7px 10px;transition:background .2s,color .2s}
+.tools li:hover{background:var(--red);border-color:var(--red);color:#fff}
+/* contact + footer: dark close */
+.dark{background:var(--ink);color:#fff}
+.contact{padding:clamp(110px,18vh,200px) var(--gut) clamp(80px,12vh,140px)}
+.contact .sh{border-color:rgba(255,255,255,.35)}
+.contact .sh .ix{color:rgba(255,255,255,.55)}
+.contact .big{font:400 clamp(52px,8vw,140px)/.9 var(--serif);letter-spacing:-.035em;margin:clamp(44px,8vh,88px) 0 0;max-width:11em}
+.contact .big .r{color:var(--red)}
+.cbt{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(36px,6vh,60px)}
+.cbt a{font:500 var(--xs)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:14px 18px;border:1px solid rgba(255,255,255,.6);transition:background .2s,color .2s,border-color .2s}
+.cbt a:hover{background:#fff;color:var(--ink);border-color:#fff}
+.cbt a.wa{background:var(--red);border-color:var(--red);color:#fff}
+.cbt a.wa:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.cbt a[hidden]{display:none}
+.foot{display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--gut);row-gap:14px;padding:22px var(--gut) 26px;border-top:1px solid rgba(255,255,255,.2);font:500 var(--xs)/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.foot>div{display:grid;align-content:start}
 .foot a:hover{color:var(--red)}
+.foot>div:last-child{text-align:right}
+#f-mail{display:none!important}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media(max-width:900px){
-  .nav{gap:14px}
-  .blk .bd>*{grid-column:1/13}
-  .facts>li{grid-template-columns:1fr;row-gap:8px}.facts>li>*{grid-column:1/2!important}
-  .links{grid-template-columns:1fr}
-  .links li:last-child{border-bottom:1px solid var(--line)}
-}
+  .nav a:not(.ct){display:none}
+  .sh{flex-wrap:wrap}.sh .ix{display:none}
+  .ab .st,.ab .lead,.ab .num{grid-column:1/13}
+  .clients ul{grid-template-columns:1fr 1fr}.clients li:nth-child(3){border-left:0}.clients li:nth-child(n+3){border-top:1px solid var(--line)}
+  .foot{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -264,12 +290,12 @@ body.ready .ul{background-size:100% .09em}
 
 <header class="top wrap">
   <a href="#inicio" class="name hit"><i></i><span id="n-name">Rocío Baldassarre</span></a>
-  <nav class="nav" aria-label="Secciones"><a href="#trabajos" class="hit">Trabajos</a><a href="#sobre-mi" class="hit">Sobre mí</a><a href="#contacto" class="hit">Contacto</a></nav>
+  <nav class="nav" aria-label="Secciones"><a href="#trabajos" class="hit">Trabajos</a><a href="#sobre-mi" class="hit">Sobre mí</a><a href="#contacto" class="hit ct">↘ Escribime</a></nav>
 </header>
 
 <main>
 <section id="inicio" class="hero" aria-label="Inicio">
-  <div class="meta mono"><span class="lbl" id="h-tag">Diseñadora gráfica</span><span class="soft">Buenos Aires, AR</span><span class="soft">Portfolio 2026</span></div>
+  <div class="meta mono"><span><span class="tag red" id="h-tag">Diseñadora gráfica</span></span><span class="soft">Buenos Aires, AR</span><span class="soft">Portfolio 2026</span></div>
   <div>
     <h1 class="hn"><span class="w"><span>Rocío</span></span><span class="w"><span>Baldassarre<i>.</i></span></span></h1>
     <div class="sub"><p class="l hero-t"><span class="ln" id="h-ln">Diseño <span class="ul">marcas, publicaciones y afiches</span> desde Buenos Aires.</span></p><a href="#trabajos" class="dn mono hit">Ver trabajos ↓</a></div>
@@ -277,42 +303,39 @@ body.ready .ul{background-size:100% .09em}
 </section>
 
 <section id="trabajos" class="pw" aria-labelledby="pw-t">
-  <div class="sl"><h2 id="pw-t">Trabajos <span id="pw-n"></span></h2><span>01</span></div>
+  <div class="sh"><h2 id="pw-t">Trabajos<sup id="pw-n"></sup></h2><span class="ix">Branding · Editorial<br>Web y UX</span></div>
   </section>
 <div class="hs" id="hs"><div class="hs-in"><div id="pw-l"></div></div></div>
 
-<section class="about blk" id="sobre-mi" aria-labelledby="ab-l">
-  <div class="sl"><h2 id="ab-l">Sobre mí</h2><span>02</span></div>
-  <div class="bd">
-    <p class="ds" id="ab-t">Diseño con estrategia, no solo estética.</p>
+<section class="about" id="sobre-mi" aria-labelledby="ab-l">
+  <div class="sh"><h2 id="ab-l">Sobre mí<sup>02</sup></h2><span class="ix">Diseñadora gráfica<br>Buenos Aires</span></div>
+  <div class="ab">
+    <p class="st"><span id="ab-t">Diseño con estrategia, no solo estética</span><span class="caret" aria-hidden="true"></span></p>
     <p class="lead" id="ab-lead">Estudio Diseño Gráfico y hace más de tres años creo marcas, piezas editoriales y campañas. Cada proyecto <em>tiene que verse bien y funcionar.</em></p>
-    <ul class="facts">
-      <li><span class="k">Experiencia</span><span><span id="st-y">3</span>+ años</span></li>
-      <li class="clients"><span class="k">Trabajé con</span><ul id="clients"></ul></li>
-      <li><span class="k">Herramientas</span><ul id="tools"><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Figma</li><li>After Effects</li></ul></li>
-    </ul>
-  </div>
-</section>
-
-<section id="contacto" class="contact blk" aria-labelledby="ct-l">
-  <div class="sl"><h2 id="ct-l">Contacto</h2><span>03</span></div>
-  <div class="bd">
-    <p class="ds">¿Tenés un proyecto en mente? <span class="r" id="ct-t">Hablemos.</span></p>
-    <ul class="links">
-      <li><a id="ct-wa" class="hit" href="https://wa.me/5491124686955" target="_blank" rel="noopener">WhatsApp<span>↗</span></a></li>
-      <li><a id="ct-mail" class="hit" hidden><span class="em">Email</span><span>↗</span></a></li>
-      <li><a class="hit" href="https://www.linkedin.com/in/rocio-baldassarre/" data-link="linkedin" target="_blank" rel="noopener">LinkedIn<span>↗</span></a></li>
-      <li><a class="hit" href="https://www.behance.net/rociobaldass" data-link="behance" target="_blank" rel="noopener">Behance<span>↗</span></a></li>
-      <li hidden id="ct-cv-li"><a id="ct-cv" class="hit" download hidden>Descargar CV<span>↓</span></a></li>
-    </ul>
+    <div class="num"><b><span id="st-y">3</span><sup>+</sup></b><span>Años de<br>experiencia</span></div>
+    <div class="clients"><span class="k"><i></i>Trabajé con</span><ul id="clients"></ul></div>
+    <div class="tl"><span class="k"><i></i>Herramientas</span><ul class="tools" id="tools"><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Figma</li><li>After Effects</li></ul></div>
   </div>
 </section>
 </main>
 
+<div class="dark">
+<section id="contacto" class="contact" aria-labelledby="ct-l">
+  <div class="sh"><h2 id="ct-l">Contacto<sup>03</sup></h2><span class="ix">Disponible para<br>proyectos</span></div>
+  <p class="big">¿Tenés un proyecto en mente? <span class="r" id="ct-t">Hablemos.</span></p>
+  <div class="cbt">
+    <a id="ct-wa" class="hit wa" href="https://wa.me/5491124686955" target="_blank" rel="noopener">Escribime por WhatsApp ↗</a>
+    <a id="ct-mail" class="hit" hidden><span class="em">Email</span></a>
+    <a id="ct-cv" class="hit" download hidden>Descargar CV ↓</a>
+  </div>
+</section>
 <footer class="foot">
-  <span>© 2026 <span id="f-name">Rocío Baldassarre</span></span><a id="f-mail" hidden></a>
-  <a href="#inicio">Volver arriba ↑</a>
+  <div><a href="#trabajos">Trabajos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></div>
+  <div><span>Diseño gráfico</span><span>Buenos Aires, Argentina</span><a id="f-mail" hidden></a></div>
+  <div><a href="https://www.linkedin.com/in/rocio-baldassarre/" data-link="linkedin" target="_blank" rel="noopener">↗ LinkedIn</a><a href="https://www.behance.net/rociobaldass" data-link="behance" target="_blank" rel="noopener">↗ Behance</a></div>
+  <div><span>© 2026 <span id="f-name">Rocío Baldassarre</span></span><a href="#inicio">Volver arriba ↑</a></div>
 </footer>
+</div>
 
 <div id="cur" aria-hidden="true"><i class="mono"><span></span></i></div>
 
@@ -399,12 +422,12 @@ const apply=()=>{const S=site;
   setT('#h-tag',S.etiqueta_inicio);
   if(S.frase_subrayada){const ln=$('#h-ln');ln.textContent='';const u=document.createElement('span');u.className='ul';u.textContent=S.frase_subrayada;
     ln.append((S.frase_inicio||'')+' ',u,' '+(S.frase_final||''))}
-  if(S.sobre_titulo){$('#ab-t').textContent=S.sobre_titulo.replace(/\.?$/,'.')}
+  if(S.sobre_titulo){$('#ab-t').textContent=S.sobre_titulo.replace(/\.$/,'')}
   if(S.sobre_texto){const l=$('#ab-lead');l.textContent=S.sobre_texto+' ';if(S.sobre_destacado){const e=document.createElement('em');e.textContent=S.sobre_destacado;l.append(e)}}
   setT('#st-y',S.anios_experiencia);
-  if(Array.isArray(S.clientes))$('#clients').innerHTML=S.clientes.filter(c=>c&&c.nombre).map(c=>`<li>${esc(c.nombre)}</li>`).join('');
+  if(Array.isArray(S.clientes))$('#clients').innerHTML=S.clientes.filter(c=>c&&(c.nombre||c.logo)).map(c=>`<li>${c.logo?`<img src="${esc(src(c.logo))}?v=2" alt="${esc(c.nombre||'')}" data-n="${esc(c.nombre||'')}">`:`<span class="nm">${esc(c.nombre)}</span>`}</li>`).join('');
   $('.clients').hidden=!$('#clients').children.length;
-  const fit=im=>{const r=im.naturalWidth/im.naturalHeight;if(r)im.style.width=Math.round(Math.sqrt(r)*(innerWidth<520?50:58))+'px'};
+  const fit=im=>{const r=im.naturalWidth/im.naturalHeight;if(r)im.style.width=Math.round(Math.sqrt(r)*(innerWidth<520?54:70))+'px'};
   document.querySelectorAll('#clients img').forEach(im=>{
     const bad=()=>{const t=document.createElement('span');t.className='nm';t.textContent=im.dataset.n;im.replaceWith(t)};
     if(im.complete&&im.naturalWidth)fit(im);else if(im.complete&&im.src)bad();
@@ -415,8 +438,8 @@ const apply=()=>{const S=site;
   if(typeof S.email==='string')MAIL=S.email.trim();
   const mailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(MAIL),cv=src(S.cv||'');
   for(const a of [$('#ct-mail'),$('#f-mail')]){a.hidden=!mailOk;if(mailOk)a.href='mailto:'+MAIL}
-  if(mailOk){$('#ct-mail .em').textContent=MAIL;$('#f-mail').textContent=MAIL}
-  $('#ct-cv').hidden=!cv;$('#ct-cv-li').hidden=!cv;if(cv)$('#ct-cv').href=cv;
+  if(mailOk){$('#ct-mail .em').textContent='Escribime a '+MAIL;$('#f-mail').textContent=MAIL}
+  $('#ct-cv').hidden=!cv;if(cv)$('#ct-cv').href=cv;
   $('#ct-wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola Rocío, vi tu portfolio y quería hablar de un proyecto.');
   for(const k of ['linkedin','behance'])if(/^https:\/\//.test(S[k]||''))document.querySelectorAll(`[data-link="${k}"]`).forEach(a=>a.href=S[k]);
 };
@@ -429,7 +452,7 @@ const grp=c=>/web|ux/i.test(c||'')?'Web y UX':/editorial/i.test(c||'')?'Editoria
 const first=t=>{const m=String(t||'').match(/^.*?[.!?](\s|$)/);return (m?m[0]:String(t||'')).trim()};
 let pjs=[];
 const setFilter=g=>{let n=0;pjs.forEach(p=>{const h=g!=='Todos'&&p.dataset.g!==g;p.classList.toggle('hid',h);if(!h)n++});
-  $('#pw-n').textContent='('+n+')';hsFit()};
+  $('#pw-n').textContent=pad(n);hsFit()};
 const L=['--h:58vh;--a:4/5;--w:70vw;margin-top:0','--h:38vh;--a:5/4;--w:78vw;margin-top:9vh','--h:50vh;--a:1/1;--w:72vw;margin-top:3vh','--h:42vh;--a:4/3;--w:80vw;margin-top:13vh'];
 const hsFit=()=>{const hs=$('#hs'),l=$('#pw-l');if(!hs)return;if(innerWidth<=900){hs.style.height='';l.style.transform='';return}
   const ex=Math.max(0,l.scrollWidth-innerWidth);hs.style.height=(innerHeight+ex)+'px';hsMove()};
@@ -438,7 +461,7 @@ const hsMove=()=>{const hs=$('#hs'),l=$('#pw-l');if(!hs||innerWidth<=900)return;
 addEventListener('scroll',hsMove,{passive:true});addEventListener('resize',hsFit);addEventListener('load',hsFit);
 const build=()=>{
   works=base;
-  $('#pw-l').innerHTML=works.map((w,i)=>`<a class="pj" href="#" data-i="${i}" data-g="${esc(grp(w.c))}" data-cur="Ver" style="${L[i%L.length]}"><div class="pic"><img src="${esc(w.cover)}" alt="${esc(w.t)}" loading="${i<4?'eager':'lazy'}"></div><h3 class="pj-t">${esc(w.t)}</h3></a>`).join('');
+  $('#pw-l').innerHTML=works.map((w,i)=>`<a class="pj" href="#" data-i="${i}" data-g="${esc(grp(w.c))}" data-cur="Ver" style="${L[i%L.length]}"><div class="pic"><img src="${esc(w.cover)}" alt="${esc(w.t)}" loading="${i<4?'eager':'lazy'}"></div><div class="pj-c"><span class="n">${pad(i+1)}</span><h3 class="pj-t">${esc(w.t)}</h3></div><span class="pj-k">${esc(w.c||'')}</span></a>`).join('');
   pjs=[...$('#pw-l').children];requestAnimationFrame(hsFit);
   pjs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openP(+a.dataset.i,'Todos')}));
   if('IntersectionObserver' in window&&!still){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});pjs.forEach(p=>io.observe(p))}
@@ -448,7 +471,7 @@ const build=()=>{
 
 
 /* about: words rise in */
-const animAbout=()=>{const els=document.querySelectorAll('.blk .bd>*');
+const animAbout=()=>{const els=document.querySelectorAll('.ab>*,.contact .big,.cbt');
  if(still||!('IntersectionObserver' in window))return;
  els.forEach(e=>e.classList.add('rv'));
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});els.forEach(e=>io.observe(e))};
