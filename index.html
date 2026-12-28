@@ -486,7 +486,7 @@ const setFilter=g=>{let n=0;pjs.forEach(p=>{const h=g!=='Todos'&&p.dataset.g!==g
   $('#pw-n').textContent=pad(n);[...$('#pw-f').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===g)))};
 const build=()=>{
   works=base;
-  $('#pw-l').innerHTML=works.map((w,i)=>`<a class="pj" href="#" data-i="${i}" data-g="${esc(grp(w.c))}" data-cur="Ver"><div class="pj-m mono"><span>${pad(i+1)}</span><span>${esc(w.c||'')}</span><span>${esc(yr(w))}</span></div><h3 class="pj-t"><span>${esc(w.t)}</span></h3><div class="pj-b"><div class="pic"><img src="${esc(w.cover)}" alt="${esc(w.t)}" loading="${i<2?'eager':'lazy'}"></div><div class="pj-d">${w.d?`<p class="soft">${esc(first(w.d))}</p>`:''}<span class="go mono"><i></i>Ver proyecto</span></div></div></a>`).join('');
+  $('#pw-l').innerHTML=works.map((w,i)=>`<a class="pj" href="#" data-i="${i}" data-g="${esc(grp(w.c))}" data-cur="Ver"><div class="pj-m mono"><span>${pad(i+1)}</span><span>${esc(w.c||'')}</span><span>${esc(yr(w))}</span></div><h3 class="pj-t"><span>${esc(w.t)}</span></h3><div class="pj-b"><div class="pic"><img src="${esc(w.cover)}" alt="${esc(w.t)}" loading="${i<2?'eager':'lazy'}"></div><div class="pj-d">${(w.bj||w.d)?`<p class="soft">${esc(w.bj||first(w.d))}</p>`:''}<span class="go mono"><i></i>Ver proyecto</span></div></div></a>`).join('');
   pjs=[...$('#pw-l').children];
   pjs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openP(+a.dataset.i,'Todos')}));
   if('IntersectionObserver' in window&&!still){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});pjs.forEach(p=>io.observe(p))}
@@ -540,7 +540,7 @@ addEventListener('keydown',e=>{if(!P.classList.contains('open'))return;
 
 (async()=>{
   try{site=await load('content/sitio.json')}catch{}
-  try{base=((await load('content/proyectos.json')).proyectos||[]).map(x=>({t:x.titulo||'Sin título',c:x.categoria||'',y:x.fecha||'',d:x.descripcion||'',ds:(x.desafio||'').trim(),id:(x.idea||'').trim(),rs:(x.resultado||'').trim(),sd:src(x.scroll_desktop||''),sm:src(x.scroll_mobile||''),f:x.disciplinas||'',to:x.herramientas||'',
+  try{base=((await load('content/proyectos.json')).proyectos||[]).map(x=>({t:x.titulo||'Sin título',c:x.categoria||'',y:x.fecha||'',d:x.descripcion||'',bj:(x.bajada||'').trim(),ds:(x.desafio||'').trim(),id:(x.idea||'').trim(),rs:(x.resultado||'').trim(),sd:src(x.scroll_desktop||''),sm:src(x.scroll_mobile||''),f:x.disciplinas||'',to:x.herramientas||'',
     u:x.link||'',wi:src(x.web_imagen||''),wp:(x.web_proyecto||'').trim(),wt:(x.web_texto||'').trim(),cover:src(x.portada||(x.imagenes||[])[0]),imgs:(x.imagenes||[]).map(src).filter(Boolean)})).filter(w=>w.cover)}catch{}
   apply();animAbout();build();
 })();
