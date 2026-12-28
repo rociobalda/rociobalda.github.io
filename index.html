@@ -111,17 +111,17 @@ body.ready .ul{background-size:100% .09em}
 .pj-m span:nth-child(1){grid-column:1/3;color:var(--red)}
 .pj-m span:nth-child(2){grid-column:3/9}
 .pj-m span:nth-child(3){grid-column:12/13;text-align:right}
-.pj-t{font:400 clamp(46px,7.4vw,132px)/.92 var(--serif);letter-spacing:-.025em;margin-bottom:clamp(22px,4vh,44px);transition:color .4s}
-.pj-t span{display:inline-block;transform:translateY(40%);opacity:0;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .9s}
-.pj.in .pj-t span{transform:none;opacity:1}
-.pj-b{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:end}
-.pj .pic{grid-column:1/8;grid-row:1;position:relative;aspect-ratio:16/10;max-height:72vh;overflow:hidden;background:var(--cell)}
+.pj .pic{position:relative;aspect-ratio:16/9;max-height:84vh;width:100%;overflow:hidden;background:var(--cell)}
 .pj .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
-.pj .pic::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:100% 50%;transition:transform 1.2s cubic-bezier(.76,0,.24,1) .15s}
+.pj .pic::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:100% 50%;transition:transform 1.2s cubic-bezier(.76,0,.24,1) .1s}
 .pj.in .pic img{transform:none}
 .pj.in .pic::after{transform:scaleX(0)}
-.pj-d{grid-column:9/13;grid-row:1;display:grid;gap:18px;align-content:end}
-.pj-d p{font-size:var(--s);line-height:1.5;max-width:30ch}
+.pj-b{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:end;margin-top:clamp(18px,3vh,32px)}
+.pj-t{grid-column:1/9;font:400 clamp(44px,6.2vw,112px)/.92 var(--serif);letter-spacing:-.025em;transition:color .4s}
+.pj-t span{display:inline-block;transform:translateY(40%);opacity:0;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .25s,opacity .9s .25s}
+.pj.in .pj-t span{transform:none;opacity:1}
+.pj-d{grid-column:9/13;display:grid;gap:16px;align-content:end;justify-items:start;padding-bottom:.4em}
+.pj-d p{font-size:var(--s);line-height:1.5;max-width:32ch}
 .pj-d .go{display:inline-flex;align-items:center;gap:10px;color:var(--ink)}
 .pj-d .go i{display:inline-block;width:22px;height:1px;background:currentColor;transition:width .5s cubic-bezier(.2,.8,.2,1)}
 @media(hover:hover){
@@ -133,10 +133,9 @@ body.ready .ul{background-size:100% .09em}
 @media(max-width:900px){
   .pj{padding-top:56px}
   .pj-m{display:flex;gap:18px}.pj-m span:nth-child(3){margin-left:auto}
-  .pj .pic{max-height:none}
-  .pj-t{font-size:clamp(40px,11vw,60px);text-align:left}
-  .pj .pic{grid-column:1/13;grid-row:1}
-  .pj-d{grid-column:1/13;grid-row:2;margin-top:18px}
+  .pj .pic{aspect-ratio:4/3;max-height:none}
+  .pj-t{grid-column:1/13;font-size:clamp(38px,10.5vw,58px)}
+  .pj-d{grid-column:1/13;margin-top:16px;padding-bottom:0}
 }
 
 /* about */
@@ -483,7 +482,7 @@ const setFilter=g=>{let n=0;pjs.forEach(p=>{const h=g!=='Todos'&&p.dataset.g!==g
   $('#pw-n').textContent=pad(n);[...$('#pw-f').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===g)))};
 const build=()=>{
   works=base;
-  $('#pw-l').innerHTML=works.map((w,i)=>`<a class="pj" href="#" data-i="${i}" data-g="${esc(grp(w.c))}" data-cur="Ver"><div class="pj-m mono"><span>${pad(i+1)}</span><span>${esc(w.c||'')}</span><span>${esc(yr(w))}</span></div><h3 class="pj-t"><span>${esc(w.t)}</span></h3><div class="pj-b"><div class="pic"><img src="${esc(w.cover)}" alt="${esc(w.t)}" loading="${i<2?'eager':'lazy'}"></div><div class="pj-d">${(w.bj||w.d)?`<p class="soft">${esc(w.bj||first(w.d))}</p>`:''}<span class="go mono"><i></i>Ver proyecto</span></div></div></a>`).join('');
+  $('#pw-l').innerHTML=works.map((w,i)=>`<a class="pj" href="#" data-i="${i}" data-g="${esc(grp(w.c))}" data-cur="Ver"><div class="pj-m mono"><span>${pad(i+1)}</span><span>${esc(w.c||'')}</span><span>${esc(yr(w))}</span></div><div class="pic"><img src="${esc(w.cover)}" alt="${esc(w.t)}" loading="${i<2?'eager':'lazy'}"></div><div class="pj-b"><h3 class="pj-t"><span>${esc(w.t)}</span></h3><div class="pj-d">${(w.bj||w.d)?`<p class="soft">${esc(w.bj||first(w.d))}</p>`:''}<span class="go mono"><i></i>Ver proyecto</span></div></div></a>`).join('');
   pjs=[...$('#pw-l').children];
   pjs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openP(+a.dataset.i,'Todos')}));
   if('IntersectionObserver' in window&&!still){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});pjs.forEach(p=>io.observe(p))}
