@@ -370,6 +370,34 @@ body:not(.solid) .top .nav a.ct{background:#fff;color:var(--ink)}
   .foot{grid-template-columns:1fr 1fr}
   .pq p{letter-spacing:.18em}
 }
+
+/* v2: hero solid + project strips */
+.vh{background:#0e0e0e}
+.vh::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 100% 100%,rgba(224,38,27,.22),rgba(224,38,27,0) 70%);pointer-events:none}
+.px{padding-left:0;padding-right:0}
+.px-top{padding-left:clamp(24px,8vw,140px);padding-right:clamp(24px,8vw,140px)}
+.st{display:flex;gap:clamp(6px,.8vw,12px);height:min(78vh,760px);padding:0 clamp(6px,.8vw,12px)}
+.st-i{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:var(--ink);color:#fff;transition:flex 1s cubic-bezier(.2,.8,.2,1)}
+.st-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.8,.2,1),filter .6s}
+.st-i::after{content:"";position:absolute;inset:0;background:rgba(10,10,10,.42);transition:background .5s}
+.st-o{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 10px;text-align:center}
+.st-o .nu{font-size:clamp(28px,2.6vw,44px);font-style:normal;color:#fff}
+.st-o b{font:500 clamp(10px,.82vw,13px)/1.8 var(--sans);letter-spacing:.3em;text-transform:uppercase}
+.st-o em{font:500 9px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;font-style:normal;opacity:0;max-height:0;transition:opacity .4s,max-height .4s}
+.st-l{display:block;width:22px;height:1px;background:#fff}
+@media(hover:hover){
+  .st:hover .st-i{flex:.8 1 0}
+  .st .st-i:hover{flex:2.6 1 0}
+  .st-i:hover::after{background:rgba(10,10,10,.12)}
+  .st-i:hover img{transform:scale(1.03)}
+  .st-i:hover .nu{color:var(--red)}
+  .st-i:hover em{opacity:.85;max-height:2em}
+}
+@media(max-width:900px){
+  .st{flex-direction:column;height:auto;gap:8px;padding:0 14px}
+  .st-i{flex:none;height:44vh}
+  .st-o em{opacity:.85;max-height:2em}
+}
 </style>
 </head>
 <body>
@@ -400,8 +428,6 @@ body:not(.solid) .top .nav a.ct{background:#fff;color:var(--ink)}
 
 <main>
 <section id="inicio" class="vh" aria-label="Inicio">
-  <div class="vh-s" id="vh-s" aria-hidden="true"></div>
-  <div class="vh-sh" aria-hidden="true"></div>
   <div class="vh-in">
     <p class="vh-k"><span class="tag red" id="h-tag">Diseñadora gráfica</span></p>
     <h1 class="vh-n">Rocío<br>Baldassarre<i>.</i></h1>
@@ -567,16 +593,10 @@ addEventListener('scroll',hsMove,{passive:true});addEventListener('resize',hsFit
 const isImg=u=>/\.(jpe?g|png|webp)$/i.test(u);
 const build=()=>{
   works=base;
-  $('#vh-s').innerHTML=works.map(w=>`<span style="background-image:url('${esc(w.cover)}')"></span>`).join('');
   $('#vh-ix').innerHTML=works.map((w,i)=>`<li><a href="#p${i}"><i>${pad(i+1)}</i><span>${esc(w.t)}</span></a></li>`).join('');
-  $('#px-l').innerHTML=`<div class="px-top"><b class="nu">${pad(works.length)}</b><h2 class="ls">Trabajos<br>seleccionados</h2></div>`+works.map((w,i)=>{
-    const ims=[w.cover,...w.imgs.filter(u=>isImg(u)&&u!==w.cover)].slice(0,3);
-    return `<article class="pp${i%2?' alt':''}" id="p${i}"><div class="pp-h"><b class="nu">${pad(i+1)}</b><div><h3 class="ls">${esc(w.t)}</h3><p class="pp-k">${esc(w.c||'')} · ${esc(yr(w))}</p></div></div>
-      <p class="pp-d">${esc(w.bj||first(w.d))}</p>
-      <div class="pp-r">${ims.map((u,k)=>`<a href="#" class="pp-i" data-i="${i}" data-cur="Ver"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join('')}</div>
-      <a href="#" class="pp-go" data-i="${i}">Ver proyecto <span>→</span></a></article>`}).join('');
+  $('#px-l').innerHTML=`<div class="px-top"><b class="nu">${pad(works.length)}</b><h2 class="ls">Trabajos<br>seleccionados</h2></div><div class="st" id="st">`+works.map((w,i)=>`<a href="#" class="st-i" id="p${i}" data-i="${i}" data-cur="Ver"><img src="${esc(w.cover)}" alt="${esc(w.t)}" loading="${i<4?'eager':'lazy'}"><span class="st-o"><i class="nu">${pad(i+1)}</i><span class="st-l"></span><b>${esc(w.t)}</b><em>${esc(w.c||'')}</em><span class="st-l"></span></span></a>`).join('')+`</div>`;
   document.querySelectorAll('#px-l [data-i]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openP(+a.dataset.i,'Todos')}));
-  const items=document.querySelectorAll('.pp,.px-top');
+  const items=document.querySelectorAll('.px-top,.st');
   if('IntersectionObserver' in window&&!still){items.forEach(e=>e.classList.add('rv'));const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});items.forEach(e=>io.observe(e))}
 };
 const topSolid=()=>document.body.classList.toggle('solid',scrollY>innerHeight*.85);addEventListener('scroll',topSolid,{passive:true});topSolid();
