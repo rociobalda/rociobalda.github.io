@@ -404,6 +404,15 @@ body:not(.solid) .top .nav a.ct{background:#fff;color:var(--ink)}
 .vh-ix span{font:400 clamp(17px,1.35vw,22px)/1.1 var(--serif);letter-spacing:0;text-transform:none}
 .vh-ix i{font-size:13px;font-family:var(--mono);color:var(--red)}
 .vh-ix{gap:14px}
+
+.vh-so{writing-mode:horizontal-tb;transform:none;display:flex;flex-direction:column;gap:12px;--ic:#0e0e0e}
+.vh-so a{opacity:.9;color:#fff;transition:color .2s,opacity .2s}
+.vh-so a:hover{color:var(--red);opacity:1}
+.vh-so svg{width:22px;height:22px;display:block}
+.foot .soc{display:flex;gap:12px;align-content:start;--ic:#111}
+.foot .soc a{color:rgba(255,255,255,.75)}
+.foot .soc a:hover{color:var(--red)}
+.foot .soc svg{width:22px;height:22px;display:block}
 </style>
 </head>
 <body>
@@ -440,7 +449,7 @@ body:not(.solid) .top .nav a.ct{background:#fff;color:var(--ink)}
     <p class="vh-t" id="h-ln">Branding · Editorial · Web y UX — Buenos Aires</p>
   </div>
   <ol class="vh-ix" id="vh-ix"></ol>
-  <div class="vh-so"><a href="https://www.behance.net/rociobaldass" data-link="behance" target="_blank" rel="noopener">Behance</a><a href="https://www.linkedin.com/in/rocio-baldassarre/" data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a></div>
+  <div class="vh-so"><a href="https://www.behance.net/rociobaldass" data-link="behance" target="_blank" rel="noopener" aria-label="Behance"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3" fill="currentColor"/><g fill="var(--ic,#0e0e0e)"><path d="M4.2 7.2h4.1c1.9 0 3 .9 3 2.4 0 .9-.5 1.6-1.3 1.9 1.1.3 1.7 1.1 1.7 2.2 0 1.7-1.3 2.8-3.4 2.8H4.2zm2.1 1.6v2.2h1.8c.7 0 1.1-.4 1.1-1.1s-.4-1.1-1.1-1.1zm0 3.7v2.4h2c.8 0 1.3-.4 1.3-1.2s-.5-1.2-1.3-1.2z"/><rect x="14.3" y="7.6" width="4.6" height="1.1"/><path d="M16.7 9.9c2 0 3.2 1.4 3.1 3.6h-4.6c.1 1 .7 1.6 1.6 1.6.6 0 1.1-.3 1.3-.8h1.6c-.4 1.4-1.5 2.2-3 2.2-1.9 0-3.2-1.3-3.2-3.3 0-2 1.3-3.3 3.2-3.3zm-1.4 2.5h2.8c-.1-.8-.6-1.3-1.4-1.3s-1.3.5-1.4 1.3z"/></g></svg></a><a href="https://www.linkedin.com/in/rocio-baldassarre/" data-link="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3" fill="currentColor"/><g fill="var(--ic,#0e0e0e)"><rect x="5.2" y="9.4" width="3" height="9.2"/><circle cx="6.7" cy="6.3" r="1.8"/><path d="M10.6 9.4h2.9v1.3c.5-.9 1.6-1.6 3.1-1.6 2.9 0 3.5 1.9 3.5 4.4v5.1h-3v-4.5c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4v4.6h-3.2z"/></g></svg></a></div>
   <a href="#trabajos" class="vh-dn">↓</a>
 </section>
 
@@ -449,7 +458,7 @@ body:not(.solid) .top .nav a.ct{background:#fff;color:var(--ink)}
 <section class="pq"><p id="ab-lead">Trabajo con marcas, instituciones y comercios. Cada proyecto <em>tiene que verse bien y funcionar.</em></p></section>
 
 <section id="sobre-mi" class="ps" aria-label="Sobre mí">
-  <div class="ps-h"><b class="nu"><span id="st-y">3</span><sup>+</sup></b><h2 class="ls">Años diseñando<br>con estrategia</h2></div>
+  <div class="ps-h"><b class="nu"><span id="st-y">3</span><sup>+</sup></b><h2 class="ls">Años de<br>experiencia</h2></div>
   <p class="ps-st" id="ab-t">Diseño con estrategia, no solo estética</p>
   <div class="clients"><span class="k">Trabajé con</span><ul id="clients"></ul></div>
   <div class="tl"><span class="k">Herramientas</span><ul class="tools" id="tools"><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Figma</li><li>After Effects</li></ul></div>
@@ -469,7 +478,7 @@ body:not(.solid) .top .nav a.ct{background:#fff;color:var(--ink)}
 <footer class="foot">
   <div><a href="#trabajos">Trabajos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></div>
   <div><span>Diseño gráfico</span><span>Buenos Aires, Argentina</span><a id="f-mail" hidden></a></div>
-  <div><a href="https://www.linkedin.com/in/rocio-baldassarre/" data-link="linkedin" target="_blank" rel="noopener">↗ LinkedIn</a><a href="https://www.behance.net/rociobaldass" data-link="behance" target="_blank" rel="noopener">↗ Behance</a></div>
+  <div class="soc"><a href="https://www.behance.net/rociobaldass" data-link="behance" target="_blank" rel="noopener" aria-label="Behance"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3" fill="currentColor"/><g fill="var(--ic,#0e0e0e)"><path d="M4.2 7.2h4.1c1.9 0 3 .9 3 2.4 0 .9-.5 1.6-1.3 1.9 1.1.3 1.7 1.1 1.7 2.2 0 1.7-1.3 2.8-3.4 2.8H4.2zm2.1 1.6v2.2h1.8c.7 0 1.1-.4 1.1-1.1s-.4-1.1-1.1-1.1zm0 3.7v2.4h2c.8 0 1.3-.4 1.3-1.2s-.5-1.2-1.3-1.2z"/><rect x="14.3" y="7.6" width="4.6" height="1.1"/><path d="M16.7 9.9c2 0 3.2 1.4 3.1 3.6h-4.6c.1 1 .7 1.6 1.6 1.6.6 0 1.1-.3 1.3-.8h1.6c-.4 1.4-1.5 2.2-3 2.2-1.9 0-3.2-1.3-3.2-3.3 0-2 1.3-3.3 3.2-3.3zm-1.4 2.5h2.8c-.1-.8-.6-1.3-1.4-1.3s-1.3.5-1.4 1.3z"/></g></svg></a><a href="https://www.linkedin.com/in/rocio-baldassarre/" data-link="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3" fill="currentColor"/><g fill="var(--ic,#0e0e0e)"><rect x="5.2" y="9.4" width="3" height="9.2"/><circle cx="6.7" cy="6.3" r="1.8"/><path d="M10.6 9.4h2.9v1.3c.5-.9 1.6-1.6 3.1-1.6 2.9 0 3.5 1.9 3.5 4.4v5.1h-3v-4.5c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4v4.6h-3.2z"/></g></svg></a></div>
   <div><span>© 2026 Rocío Baldassarre</span><a href="#inicio">Volver arriba ↑</a></div>
 </footer>
 </div>
