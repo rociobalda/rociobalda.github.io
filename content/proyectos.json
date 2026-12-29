@@ -36,7 +36,8 @@
       "bajada": "Rebranding del Museo Nacional de Arte Decorativo.",
       "disciplinas": "Diseño gráfico, diseño de logo, diseño web",
       "herramientas": "Illustrator, Photoshop, InDesign, Figma, After Effects",
-      "link": "https://www.behance.net/gallery/259981523/REBRANDING-MNAD"
+      "link": "https://www.behance.net/gallery/259981523/REBRANDING-MNAD",
+      "portada_inicio": "img/home_0.jpg"
     },
     {
       "titulo": "Novedades · Identidad",
@@ -73,7 +74,8 @@
       ],
       "web_imagen": "img/w10_12b.jpg",
       "web_proyecto": "Novedades · Web y UX",
-      "web_texto": "La identidad también se aplicó al sitio web del vivero: portada, catálogo de ejemplares, historia y contacto."
+      "web_texto": "La identidad también se aplicó al sitio web del vivero: portada, catálogo de ejemplares, historia y contacto.",
+      "portada_inicio": "img/home_1.jpg"
     },
     {
       "titulo": "Portadas para Clarín",
@@ -89,7 +91,8 @@
         "img/w7_0.jpg",
         "img/w7_1.jpg",
         "img/w7_2.jpg"
-      ]
+      ],
+      "portada_inicio": "img/home_2.jpg"
     },
     {
       "titulo": "Revista Pintando Futuros",
@@ -107,7 +110,8 @@
       "bajada": "Rediseño editorial para contar la historia de Casa Rafael.",
       "disciplinas": "Diseño gráfico, ilustración",
       "herramientas": "Photoshop, InDesign, Illustrator",
-      "link": "https://www.behance.net/gallery/231159279/REVISTA-Pintando-Futuros"
+      "link": "https://www.behance.net/gallery/231159279/REVISTA-Pintando-Futuros",
+      "portada_inicio": "img/home_3.jpg"
     },
     {
       "titulo": "Novedades · Web y UX",
@@ -126,7 +130,8 @@
         "img/w9_2.jpg",
         "img/w9_3.jpg"
       ],
-      "scroll_desktop": "img/s9_desk2.jpg"
+      "scroll_desktop": "img/s9_desk2.jpg",
+      "portada_inicio": "img/home_4.jpg"
     },
     {
       "titulo": "Stopello Propiedades",
@@ -149,7 +154,8 @@
       "bajada": "Aplicaciones de la marca de una inmobiliaria.",
       "disciplinas": "Diseño gráfico",
       "herramientas": "Illustrator, Photoshop",
-      "link": "https://www.behance.net/gallery/216916875/Inmobiliaria-Stopello-Branding"
+      "link": "https://www.behance.net/gallery/216916875/Inmobiliaria-Stopello-Branding",
+      "portada_inicio": "img/home_5.jpg"
     },
     {
       "titulo": "Casa Rafael",
@@ -168,7 +174,8 @@
         "img/w8_3.jpg"
       ],
       "scroll_desktop": "img/s8_desk.jpg",
-      "scroll_mobile": "img/s8_mob.jpg"
+      "scroll_mobile": "img/s8_mob.jpg",
+      "portada_inicio": "img/home_6.jpg"
     }
   ]
 }

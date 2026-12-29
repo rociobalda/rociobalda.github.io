@@ -622,7 +622,7 @@ const isImg=u=>/\.(jpe?g|png|webp)$/i.test(u);
 const build=()=>{
   works=base;
   $('#vh-ix').innerHTML=works.map((w,i)=>`<li><a href="#p${i}"><i>${pad(i+1)}</i><span>${esc(w.t)}</span></a></li>`).join('');
-  $('#px-l').innerHTML=`<div class="px-top"><b class="nu">${pad(works.length)}</b><h2 class="ls">Trabajos<br>seleccionados</h2></div><div class="st" id="st">`+works.map((w,i)=>`<a href="#" class="st-i" id="p${i}" data-i="${i}" data-cur="Ver"><img src="${esc(w.cover)}" alt="${esc(w.t)}" loading="${i<4?'eager':'lazy'}"><span class="st-o"><i class="nu">${pad(i+1)}</i><span class="st-l"></span><b>${esc(w.t)}</b><em>${esc(w.c||'')}</em><span class="st-l"></span></span></a>`).join('')+`</div>`;
+  $('#px-l').innerHTML=`<div class="px-top"><b class="nu">${pad(works.length)}</b><h2 class="ls">Trabajos<br>seleccionados</h2></div><div class="st" id="st">`+works.map((w,i)=>`<a href="#" class="st-i" id="p${i}" data-i="${i}" data-cur="Ver"><img src="${esc(w.hc||w.cover)}" alt="${esc(w.t)}" loading="${i<4?'eager':'lazy'}"><span class="st-o"><i class="nu">${pad(i+1)}</i><span class="st-l"></span><b>${esc(w.t)}</b><em>${esc(w.c||'')}</em><span class="st-l"></span></span></a>`).join('')+`</div>`;
   document.querySelectorAll('#px-l [data-i]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openP(+a.dataset.i,'Todos')}));
   const items=document.querySelectorAll('.px-top,.st');
   if('IntersectionObserver' in window&&!still){items.forEach(e=>e.classList.add('rv'));const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});items.forEach(e=>io.observe(e))}
@@ -671,7 +671,7 @@ addEventListener('keydown',e=>{if(!P.classList.contains('open'))return;
 (async()=>{
   try{site=await load('content/sitio.json')}catch{}
   try{base=((await load('content/proyectos.json')).proyectos||[]).map(x=>({t:x.titulo||'Sin título',c:x.categoria||'',y:x.fecha||'',d:x.descripcion||'',bj:(x.bajada||'').trim(),ds:(x.desafio||'').trim(),id:(x.idea||'').trim(),rs:(x.resultado||'').trim(),sd:src(x.scroll_desktop||''),sm:src(x.scroll_mobile||''),f:x.disciplinas||'',to:x.herramientas||'',
-    u:x.link||'',wi:src(x.web_imagen||''),wp:(x.web_proyecto||'').trim(),wt:(x.web_texto||'').trim(),cover:src(x.portada||(x.imagenes||[])[0]),imgs:(x.imagenes||[]).map(src).filter(Boolean)})).filter(w=>w.cover)}catch{}
+    u:x.link||'',wi:src(x.web_imagen||''),wp:(x.web_proyecto||'').trim(),wt:(x.web_texto||'').trim(),cover:src(x.portada||(x.imagenes||[])[0]),hc:src(x.portada_inicio||''),imgs:(x.imagenes||[]).map(src).filter(Boolean)})).filter(w=>w.cover)}catch{}
   apply();animAbout();build();
 })();
 
