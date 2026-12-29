@@ -426,6 +426,19 @@ body:not(.solid) .top .nav a.ct{background:#fff;color:var(--ink)}
 .pc-h{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;margin-bottom:clamp(36px,5vw,64px);border-bottom:1px solid rgba(255,255,255,.18);font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .pc-h span:first-child{display:flex;align-items:center;gap:10px;color:#fff}
 .pc-h span:first-child::before{content:"";width:8px;height:8px;background:var(--red)}
+
+/* strips: titles at bottom so covers show */
+.st-o{justify-content:flex-end;padding:0 12px clamp(28px,4vh,44px)}
+.st-i::after{background:linear-gradient(180deg,rgba(10,10,10,.05) 35%,rgba(10,10,10,.78))}
+@media(hover:hover){.st-i:hover::after{background:linear-gradient(180deg,rgba(10,10,10,0) 45%,rgba(10,10,10,.7))}}
+
+.px-top{display:flex;align-items:center;padding:0 clamp(6px,.8vw,12px) 16px;margin:0 0 clamp(14px,1.6vw,22px);border-bottom:1px solid var(--line)}
+.px-top h2{display:flex;align-items:center;gap:10px;margin:0;font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+.px-top h2::before{content:"";width:8px;height:8px;background:var(--red)}
+.px{padding-top:clamp(56px,8vh,96px)}
+
+.st-o b{min-height:2.1em;display:flex;align-items:flex-start;justify-content:center}
+@media(max-width:900px){.st-i{height:62vh}.st-o b{min-height:0}.st-o .st-l:first-of-type{display:none}}
 </style>
 </head>
 <body>
@@ -622,7 +635,7 @@ const isImg=u=>/\.(jpe?g|png|webp)$/i.test(u);
 const build=()=>{
   works=base;
   $('#vh-ix').innerHTML=works.map((w,i)=>`<li><a href="#p${i}"><i>${pad(i+1)}</i><span>${esc(w.t)}</span></a></li>`).join('');
-  $('#px-l').innerHTML=`<div class="px-top"><b class="nu">${pad(works.length)}</b><h2 class="ls">Trabajos<br>seleccionados</h2></div><div class="st" id="st">`+works.map((w,i)=>`<a href="#" class="st-i" id="p${i}" data-i="${i}" data-cur="Ver"><img src="${esc(w.hc||w.cover)}" alt="${esc(w.t)}" loading="${i<4?'eager':'lazy'}"><span class="st-o"><i class="nu">${pad(i+1)}</i><span class="st-l"></span><b>${esc(w.t)}</b><em>${esc(w.c||'')}</em><span class="st-l"></span></span></a>`).join('')+`</div>`;
+  $('#px-l').innerHTML=`<div class="px-top"><h2>Trabajos</h2></div><div class="st" id="st">`+works.map((w,i)=>`<a href="#" class="st-i" id="p${i}" data-i="${i}" data-cur="Ver"><img src="${esc(w.hc||w.cover)}" alt="${esc(w.t)}" loading="${i<4?'eager':'lazy'}"><span class="st-o"><i class="nu">${pad(i+1)}</i><span class="st-l"></span><b>${esc(w.t)}</b><em>${esc(w.c||'')}</em><span class="st-l"></span></span></a>`).join('')+`</div>`;
   document.querySelectorAll('#px-l [data-i]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openP(+a.dataset.i,'Todos')}));
   const items=document.querySelectorAll('.px-top,.st');
   if('IntersectionObserver' in window&&!still){items.forEach(e=>e.classList.add('rv'));const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});items.forEach(e=>io.observe(e))}
