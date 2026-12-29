@@ -444,6 +444,17 @@ body:not(.solid) .top .nav a.ct{background:#fff;color:var(--ink)}
 .sab-r{display:flex;align-items:flex-start}
 .sab-r>.rel{flex:1 1 0;min-width:0}.sab-r .rel img{flex:none!important;width:100%}
 .sab-r img{display:block;flex:1 1 0;min-width:0;width:0;height:auto;max-height:none;margin:0;background:var(--cell)}
+.ps-st{max-width:12.5em;text-wrap:balance}
+.ps-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:clamp(28px,4vw,64px);border-top:1px solid var(--ink);padding-top:clamp(22px,3vh,34px);align-items:start}
+.ps-row .ps-h{border:0;padding:0;flex-direction:column;align-items:flex-start;gap:10px}
+.ps-row .ps-h .nu{font-size:clamp(84px,8.5vw,150px);line-height:.8}
+.ps-row .ps-h .ls{font:600 11px/1.6 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+.ps-row .clients ul{border-top:0;border-bottom:0;grid-template-columns:repeat(4,1fr)}
+.ps-row .clients li{height:clamp(90px,12vh,120px)}
+.ps-row .clients img{max-width:none;filter:grayscale(1) brightness(0);opacity:.8}
+.ps-row .clients img.keep{filter:grayscale(1)}
+.ps-row .clients li:hover img{filter:none;opacity:1}
+@media (max-width:760px){.ps-row{grid-template-columns:1fr}.ps-row .ps-h{flex-direction:row;align-items:flex-end}.ps-row .clients ul{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -489,9 +500,11 @@ body:not(.solid) .top .nav a.ct{background:#fff;color:var(--ink)}
 <section class="pq"><p id="ab-lead">Trabajo con marcas, instituciones y comercios. Cada proyecto <em>tiene que verse bien y funcionar.</em></p></section>
 
 <section id="sobre-mi" class="ps" aria-label="Sobre mí">
-  <div class="ps-h"><b class="nu"><span id="st-y">3</span><sup>+</sup></b><h2 class="ls">Años de<br>experiencia</h2></div>
   <p class="ps-st" id="ab-t">Diseño con estrategia, no solo estética</p>
-  <div class="clients"><span class="k">Trabajé con</span><ul id="clients"></ul></div>
+  <div class="ps-row">
+    <div class="ps-h"><b class="nu"><span id="st-y">3</span><sup>+</sup></b><h2 class="ls">Años de<br>experiencia</h2></div>
+    <div class="clients"><span class="k">Trabajé con</span><ul id="clients"></ul></div>
+  </div>
   <div class="tl"><span class="k">Herramientas</span><ul class="tools" id="tools"><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Figma</li><li>After Effects</li></ul></div>
 </section>
 </main>
@@ -604,7 +617,9 @@ const apply=()=>{const S=site;
   setT('#st-y',S.anios_experiencia);
   if(Array.isArray(S.clientes))$('#clients').innerHTML=S.clientes.filter(c=>c&&(c.nombre||c.logo)).map(c=>`<li>${c.logo?`<img src="${esc(src(c.logo))}?v=2" alt="${esc(c.nombre||'')}" data-n="${esc(c.nombre||'')}">`:`<span class="nm">${esc(c.nombre)}</span>`}</li>`).join('');
   $('.clients').hidden=!$('#clients').children.length;
-  const fit=im=>{const r=im.naturalWidth/im.naturalHeight;if(r)im.style.width=Math.round(Math.sqrt(r)*(innerWidth<520?54:70))+'px'};
+  const fit=im=>{const W=im.naturalWidth,H=im.naturalHeight;if(!W)return;let f=.35;try{const c=document.createElement('canvas');c.width=60;c.height=Math.max(1,Math.round(60*H/W));const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height).data;let a=0;for(let i=3;i<d.length;i+=4)a+=d[i];f=Math.max(.12,a/255/(d.length/4))}catch(e){}
+    const r=W/H,K=innerWidth<520?1000:1900;let h=Math.sqrt(K/(r*f)),w=r*h;const mw=innerWidth<520?120:190;if(w>mw){w=mw;h=w/r}if(h>64){h=64;w=h*r}im.style.width=Math.round(w)+'px';
+    let wh=false;try{wh=/roemmers/i.test(im.dataset.n)}catch(e){}im.classList.toggle('keep',wh)};
   document.querySelectorAll('#clients img').forEach(im=>{
     const bad=()=>{const t=document.createElement('span');t.className='nm';t.textContent=im.dataset.n;im.replaceWith(t)};
     if(im.complete&&im.naturalWidth)fit(im);else if(im.complete&&im.src)bad();
