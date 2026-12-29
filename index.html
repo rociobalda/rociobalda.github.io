@@ -500,7 +500,6 @@ body:not(.solid) .top .nav a.ct{background:#fff;color:var(--ink)}
 <section class="pq"><p id="ab-lead">Trabajo con marcas, instituciones y comercios. Cada proyecto <em>tiene que verse bien y funcionar.</em></p></section>
 
 <section id="sobre-mi" class="ps" aria-label="Sobre mí">
-  <p class="ps-st" id="ab-t">Diseño con estrategia, no solo estética</p>
   <div class="ps-row">
     <div class="ps-h"><b class="nu"><span id="st-y">3</span><sup>+</sup></b><h2 class="ls">Años de<br>experiencia</h2></div>
     <div class="clients"><span class="k">Trabajé con</span><ul id="clients"></ul></div>
@@ -612,7 +611,7 @@ const apply=()=>{const S=site;
   setT('#h-tag',S.etiqueta_inicio);
   if(false){const ln=$('#h-ln');ln.textContent='';const u=document.createElement('span');u.className='ul';u.textContent=S.frase_subrayada;
     ln.append((S.frase_inicio||'')+' ',u,' '+(S.frase_final||''))}
-  if(S.sobre_titulo){$('#ab-t').textContent=S.sobre_titulo.replace(/\.?$/,'.')}
+  if(S.sobre_titulo&&$('#ab-t')){$('#ab-t').textContent=S.sobre_titulo.replace(/\.?$/,'.')}
   if(S.sobre_texto){const l=$('#ab-lead');l.textContent=S.sobre_texto+' ';if(S.sobre_destacado){const e=document.createElement('em');e.textContent=S.sobre_destacado;l.append(e)}}
   setT('#st-y',S.anios_experiencia);
   if(Array.isArray(S.clientes))$('#clients').innerHTML=S.clientes.filter(c=>c&&(c.nombre||c.logo)).map(c=>`<li>${c.logo?`<img src="${esc(src(c.logo))}?v=2" alt="${esc(c.nombre||'')}" data-n="${esc(c.nombre||'')}">`:`<span class="nm">${esc(c.nombre)}</span>`}</li>`).join('');
