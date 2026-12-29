@@ -439,6 +439,7 @@ body:not(.solid) .top .nav a.ct{background:#fff;color:var(--ink)}
 
 .st-o b{min-height:2.1em;display:flex;align-items:flex-start;justify-content:center}
 @media(max-width:900px){.st-i{height:62vh}.st-o b{min-height:0}.st-o .st-l:first-of-type{display:none}}
+.sheet.even>img{width:min(100%,1000px);max-height:none}
 </style>
 </head>
 <body>
@@ -663,6 +664,7 @@ const openP=(i,sc)=>{
   const ok=/^https:\/\//.test(w.u||'');$('#p-link').hidden=!ok;if(ok)$('#p-link').href=w.u;
   $('#p-link .box').textContent=/behance\.net/.test(w.u||'')?'Ver en Behance ↗':/clarin\.com/.test(w.u||'')?'Ver la nota en Clarín ↗':/figma\.com/.test(w.u||'')?'Probá el prototipo ↗':'Ver proyecto ↗';
   {const fg=ok&&/figma\.com\/proto/.test(w.u);$('#p-link').classList.toggle('proto',fg);$('#p-cta').hidden=!fg;if(fg)$('#p-cta-a').href=w.u}
+  strip.classList.toggle('even',/MNAD/.test(w.t));
   strip.innerHTML=w.imgs.map((s,j)=>`<img src="${esc(s)}" alt="${esc(w.t)}, imagen ${j+1}" loading="${j<3?'eager':'lazy'}">`).join('');
   if(w.sd||w.sm){const live=document.createElement('div');live.className='live-wrap';
     live.innerHTML=`<div class="live">${w.sd?`<div class="lap"><div class="lid"><div class="scr" tabindex="0" aria-label="${esc(w.t)}: versión escritorio, scrolleable">${deskHTML(w)}</div></div><div class="hinge"></div><div class="base"></div></div>`:''}${w.sm?`<div class="ph"><div class="body"><div class="scr" tabindex="0" aria-label="${esc(w.t)}: versión celular, scrolleable"><img src="${esc(w.sm)}" alt="${esc(w.t)}, página completa en celular"></div></div></div>`:''}</div><span class="live-hint mono soft">${INTER[w.sd]?INTER[w.sd].hint:`↕ Scrolleá dentro de ${w.sd&&w.sm?'las pantallas':'la pantalla'}`}</span>`;wireInter(live);
