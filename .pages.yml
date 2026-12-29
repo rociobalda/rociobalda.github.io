@@ -71,6 +71,6 @@ content:
       - { name: contacto_titulo, label: "Contacto: título en rojo", type: string }
       - { name: email, label: Email de contacto, type: string }
       - { name: cv, label: CV en PDF (opcional), type: file }
-      - { name: whatsapp, label: "WhatsApp (con 549, ej. 5491124686955)", type: string }
+      - { name: whatsapp, label: "WhatsApp (con 549, ej. 5491173149735)", type: string }
       - { name: linkedin, label: Link de LinkedIn, type: string }
       - { name: behance, label: Link de Behance, type: string }
