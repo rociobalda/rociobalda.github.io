@@ -463,7 +463,7 @@ body:not(.solid) .top .nav a.ct{background:#fff;color:var(--ink)}
 </div>
 
 <header class="top wrap">
-  <a href="#inicio" class="name hit"><i></i><span id="n-name">Rocío Baldassarre</span></a>
+  <a href="#inicio" class="name hit"><i></i><span id="n-name">Portfolio</span></a>
   <nav class="nav" aria-label="Secciones"><a href="#trabajos" class="hit">Trabajos</a><a href="#sobre-mi" class="hit">Sobre mí</a><a href="#contacto" class="hit ct">↘ Escribime</a></nav>
 </header>
 
@@ -590,7 +590,7 @@ let base=[],site={};
 const setT=(sel,v)=>{const el=$(sel);if(el&&v)el.textContent=v};
 const apply=()=>{const S=site;
   if(S.nombre){const [a,...b]=S.nombre.trim().split(/\s+/);const h=$('#i-name');h.textContent=a;if(b.length){h.append(document.createElement('br'),b.join(' '))}
-    setT('#n-name',S.nombre);setT('#f-big',b.length?b[b.length-1]:a)}
+    setT('#f-big',b.length?b[b.length-1]:a)}
   setT('#h-tag',S.etiqueta_inicio);
   if(false){const ln=$('#h-ln');ln.textContent='';const u=document.createElement('span');u.className='ul';u.textContent=S.frase_subrayada;
     ln.append((S.frase_inicio||'')+' ',u,' '+(S.frase_final||''))}
