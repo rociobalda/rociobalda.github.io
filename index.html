@@ -683,7 +683,7 @@ const openP=(i,sc)=>{
   $('#p-link .box').textContent=/behance\.net/.test(w.u||'')?'Ver en Behance ↗':/clarin\.com/.test(w.u||'')?'Ver la nota en Clarín ↗':/figma\.com/.test(w.u||'')?'Probá el prototipo ↗':'Ver proyecto ↗';
   {const fg=ok&&/figma\.com\/proto/.test(w.u);$('#p-link').classList.toggle('proto',fg);$('#p-cta').hidden=!fg;if(fg)$('#p-cta-a').href=w.u}
   strip.classList.toggle('even',/MNAD/.test(w.t));
-  const SAB={'Novedades · Identidad':[['w10_1c.gif'],['w10_0f.jpg','w10_0.jpg'],['w10_4g.gif'],['w10_2.jpg','w10_3w.gif'],['w10_5.jpg'],['w10_6m.jpg','w10_3s.gif'],['w10_7c.jpg','w10_16.jpg'],['w10_9g.jpg','w10_9b.jpg'],['w10_10b.jpg'],['w10_15c.jpg'],['w10_15d.jpg'],['w10_14f.jpg','w10_14b.jpg'],['w10_14c.jpg','w10_14d.jpg'],['w10_14e.jpg'],['w10_12b.jpg']]}[w.t];
+  const SAB={'Novedades · Identidad':[['w10_1c.gif'],['w10_0f.jpg','w10_0.jpg'],['w10_4g.gif'],['w10_2.jpg','w10_3w.gif'],['w10_5.jpg'],['w10_6n.jpg','w10_3s.gif'],['w10_7c.jpg','w10_16.jpg'],['w10_9g.jpg','w10_9b.jpg'],['w10_10b.jpg'],['w10_15c.jpg'],['w10_15d.jpg'],['w10_14f.jpg','w10_14b.jpg'],['w10_14c.jpg','w10_14d.jpg'],['w10_14e.jpg'],['w10_12b.jpg']]}[w.t];
   strip.classList.toggle('sab',!!SAB);
   if(SAB){const fn=x=>x.split('/').pop(),used=new Set(),im=(x,j)=>`<img src="${esc(x)}" alt="${esc(w.t)}, imagen ${j+1}" loading="${j<4?'eager':'lazy'}">`;
     const rows=SAB.map(r=>r.map(n=>w.imgs.find(x=>fn(x)===n)).filter(Boolean)).filter(r=>r.length);rows.forEach(r=>r.forEach(x=>used.add(x)));
