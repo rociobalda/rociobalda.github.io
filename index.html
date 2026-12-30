@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio de diseño gráfico</title>
+<title>Rocío Baldassarre — Diseñadora gráfica</title>
+<meta name="description" content="Portfolio de Rocío Baldassarre, diseñadora gráfica en Buenos Aires. Branding, editorial y diseño web y UX.">
+<link rel="canonical" href="https://rociobalda.github.io/">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://rociobalda.github.io/">
+<meta property="og:title" content="Rocío Baldassarre — Diseñadora gráfica">
+<meta property="og:description" content="Branding, editorial y diseño web y UX. Buenos Aires.">
+<meta property="og:image" content="https://rociobalda.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="claude:search" content="Portfolio de diseño gráfico de estilo suizo y minimalista, sobre blanco con grilla de cuatro columnas, tipografía sans y etiquetas monoespaciadas, y el rojo como único acento. Abre con una carga que muestra los datos de la diseñadora; los proyectos de branding, editorial y afiches se recorren en una pila 3D que avanza con el scroll, hay celdas de disciplinas, un rastro de etiquetas que sigue al cursor, un disco de teléfono antiguo para dejar el número por WhatsApp y un footer rojo con el apellido gigante. Cada proyecto abre una ficha con sus imágenes y GIFs en vertical, pegados uno debajo de otro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -428,10 +441,13 @@ body:not(.solid) .top .nav a.ct{background:#fff;color:var(--ink)}
 .px{padding-top:clamp(56px,8vh,96px)}
 
 .sheet.even>img{width:min(100%,1000px);max-height:none}
+.sheet>video{display:block;margin:0 auto;width:min(100%,var(--w),calc((100vh - 96px)*var(--ar)));width:min(100%,var(--w),calc((100svh - 96px)*var(--ar)));height:auto;aspect-ratio:var(--ar);background:var(--cell)}
+.sheet.even>video{width:min(100%,1000px)}
 .sheet.sab{width:min(var(--pw),1200px)}
 .sab-r{display:flex;align-items:flex-start}
 .sab-r>.rel{flex:1 1 0;min-width:0}.sab-r .rel img{flex:none!important;width:100%}
 .sab-r img{display:block;flex:1 1 0;min-width:0;width:0;height:auto;max-height:none;margin:0;background:var(--cell)}
+.sab-r video{display:block;flex:1 1 0;min-width:0;width:0;height:auto;margin:0;background:var(--cell)}
 .ps-st{max-width:12.5em;text-wrap:balance}
 .ps-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:clamp(28px,4vw,64px);border-top:1px solid var(--ink);padding-top:clamp(22px,3vh,34px);align-items:start}
 .ps-row .ps-h{border:0;padding:0;flex-direction:column;align-items:flex-start;gap:10px}
@@ -663,6 +679,16 @@ const animAbout=()=>{const els=document.querySelectorAll('.ps>*,.pc .big,.cbt,.p
 /* project view */
 const P=$('#proj'),strip=$('#strip');let lastFocus=null;
 const vis=()=>works.map((w,i)=>i).filter(i=>scope==='Todos'||works[i].c===scope);
+/* heavy GIFs are served as video (same frames, a fraction of the weight); the GIF stays as the fallback */
+const VID={"img/w0_7.gif":["vid/w0_7.mp4",1000,562],"img/w0_24.gif":["vid/w0_24.mp4",1000,562],"img/w10_1c.gif":["vid/w10_1c.mp4",1400,874],"img/w10_3w.gif":["vid/w10_3w.mp4",1400,788],"img/w10_3s.gif":["vid/w10_3s.mp4",456,570],"img/w10_4g.gif":["vid/w10_4g.mp4",1400,874],"img/Construccion del logo S (1).gif":["vid/construccion-del-logo-s-1.mp4",1280,672],"img/Stoppello Catalogo pasando paginas 1920x1080 19MB.gif":["vid/stoppello-catalogo-pasando-paginas-1920x1080-19mb.mp4",1920,1080]};
+let vio;
+const toVideo=()=>{vio?.disconnect();
+  vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(!e.isIntersecting){v.pause();return}
+    v.preload='auto';v.play().catch(x=>{if(x.name!=='AbortError')v.gif()})}),{root:P,rootMargin:'600px 0px'});
+  strip.querySelectorAll('img').forEach(g=>{const d=VID[g.getAttribute('src')];if(!d)return;const [src,W,H]=d,v=document.createElement('video');
+    v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='none';v.width=W;v.height=H;
+    v.setAttribute('aria-label',g.alt);v.style.setProperty('--ar',W/H);v.style.setProperty('--w',W+'px');if(g.closest('.sab-r'))v.style.flex=(W/H)+' 1 0';
+    v.gif=()=>{if(v.parentNode){vio.unobserve(v);g.loading='eager';v.replaceWith(g)}};v.addEventListener('error',v.gif);v.src=src;g.replaceWith(v);vio.observe(v)})};
 const openP=(i,sc)=>{
   const w=works[i];if(!w)return;cur=i;if(sc)scope=sc;
   if(!P.classList.contains('open')){lastFocus=document.activeElement;P.classList.add('open');document.body.classList.add('lock')}
@@ -683,6 +709,7 @@ const openP=(i,sc)=>{
     strip.innerHTML=rows.map(r=>`<div class="sab-r">${r.map(x=>im(x,k++)).join('')}</div>`).join('');
     strip.querySelectorAll('.sab-r img').forEach(g=>{const f=()=>{if(g.naturalWidth)g.style.flex=(g.naturalWidth/g.naturalHeight)+' 1 0'};g.complete?f():g.addEventListener('load',f)})}
   else strip.innerHTML=w.imgs.map((s,j)=>`<img src="${esc(s)}" alt="${esc(w.t)}, imagen ${j+1}" loading="${j<3?'eager':'lazy'}">`).join('');
+  toVideo();
   if(w.sd||w.sm){const live=document.createElement('div');live.className='live-wrap';
     live.innerHTML=`<div class="live">${w.sd?`<div class="lap"><div class="lid"><div class="scr" tabindex="0" aria-label="${esc(w.t)}: versión escritorio, scrolleable">${deskHTML(w)}</div></div><div class="hinge"></div><div class="base"></div></div>`:''}${w.sm?`<div class="ph"><div class="body"><div class="scr" tabindex="0" aria-label="${esc(w.t)}: versión celular, scrolleable"><img src="${esc(w.sm)}" alt="${esc(w.t)}, página completa en celular"></div></div></div>`:''}</div><span class="live-hint mono soft">${INTER[w.sd]?INTER[w.sd].hint:`↕ Scrolleá dentro de ${w.sd&&w.sm?'las pantallas':'la pantalla'}`}</span>`;wireInter(live);
     strip.children[0]?strip.children[0].after(live):strip.append(live)}
@@ -693,7 +720,7 @@ const openP=(i,sc)=>{
       a.querySelector('button').addEventListener('click',()=>openP(ti,'Todos'));r.append(a)}}
   P.scrollTop=0;$('#p-back').focus();
 };
-const closeP=()=>{P.classList.remove('open');document.body.classList.remove('lock');lastFocus?.focus?.()};
+const closeP=()=>{strip.querySelectorAll('video').forEach(v=>v.pause());P.classList.remove('open');document.body.classList.remove('lock');lastFocus?.focus?.()};
 const step=d=>{const v=vis();const k=v.indexOf(cur);openP(v[(k+d+v.length)%v.length])};
 $('#p-back').addEventListener('click',closeP);
 $('#p-nx').addEventListener('click',()=>step(1));
