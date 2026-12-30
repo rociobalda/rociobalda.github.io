@@ -47,25 +47,25 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .top .name{font-size:var(--s);font-weight:500;letter-spacing:-.01em}
 .top .name i{display:inline-block;width:7px;height:7px;background:var(--red);margin-right:8px;vertical-align:1px}
 
-/* intro */
-#intro{position:fixed;inset:0;z-index:100;background:#fff;display:flex;flex-direction:column;padding-top:18px;padding-bottom:18px;transition:transform .95s cubic-bezier(.76,0,.24,1)}
-#intro.out{transform:translateY(-100%)}
+/* intro: the hero itself, with the name coming into focus */
+#intro{position:fixed;inset:0;z-index:100;background:#0e0e0e;color:#fff;overflow:hidden;transition:opacity .9s ease}
+#intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 90% at 100% 100%,rgba(224,38,27,.22),rgba(224,38,27,0) 70%)}
+#intro.out{opacity:0;pointer-events:none}
 #intro.gone{display:none}
-#intro .cols{position:absolute;inset:0;pointer-events:none}
-#intro .cols i{border-left:1px solid var(--line);transform:scaleY(0);transform-origin:top;animation:grow 1s cubic-bezier(.2,.8,.2,1) forwards}
-#intro .cols i:nth-child(2){animation-delay:.08s}#intro .cols i:nth-child(3){animation-delay:.16s}#intro .cols i:nth-child(4){animation-delay:.24s}
-@keyframes grow{to{transform:none}}
-#intro .row{position:relative}
-#intro .mid{flex:1;position:relative}
-.chips span{position:absolute;opacity:0;animation:pop .35s forwards}
-@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-#intro .who{align-items:end;position:relative}
-#intro .who h1{grid-column:1/4}
-#pct{justify-self:end;font-size:var(--xl);line-height:.8;letter-spacing:-.05em;font-weight:500;font-variant-numeric:tabular-nums}
-#pct sup{font-size:.32em;vertical-align:top;color:var(--red);margin-left:.05em}
-#intro .bar{position:relative;height:1px;background:var(--line);margin:16px 0 12px}
-#intro .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--red);height:2px;top:-.5px}
-#intro .ifoot{position:relative;display:flex;justify-content:space-between;align-items:center}
+#intro .vh-n span{position:relative;color:transparent}
+#intro .vh-n span.on{animation:type .5s ease-out both}
+@keyframes type{from{color:transparent;text-shadow:0 0 .14em rgba(255,255,255,.9)}to{color:#fff;text-shadow:0 0 0 rgba(255,255,255,0)}}
+#intro .vh-n span.cur::after,#intro .vh-n span.pre::before{content:"";position:absolute;top:.12em;bottom:.12em;width:max(2px,.022em);background:var(--red);box-shadow:none}
+#intro .vh-n span.cur::after{left:100%;margin-left:.04em}
+#intro .vh-n span.pre::before{left:0}
+#intro .vh-n span.blink::after,#intro .vh-n span.pre::before{animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#intro .vh-n i{opacity:0;transition:opacity .35s}
+#intro .vh-n i.on{opacity:1}
+#intro .vh-k,#intro .vh-t{opacity:0;transform:translateY(8px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+#intro.typed .vh-k,#intro.typed .vh-t{opacity:1;transform:none}
+#skip{position:absolute;z-index:1;top:18px;right:clamp(14px,1.6vw,26px);font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:none;border:0;padding:10px;cursor:pointer}
+#skip:hover{color:var(--red)}
 
 /* home: hero */
 .hero{min-height:92vh;min-height:92svh;display:flex;flex-direction:column;justify-content:space-between;padding:84px var(--gut) clamp(36px,6vh,64px);border-bottom:1px solid var(--ink)}
@@ -193,11 +193,7 @@ body.ready .ul{background-size:100% .09em}
   .hero .meta>:nth-child(2){display:none}
   .hero .sub .l{grid-column:1/5;font-size:22px}
   .hero .dn{grid-column:1/5;justify-self:start;margin-top:18px}
-  #intro .who h1{grid-column:1/5}
-  #pct{grid-column:1/5;justify-self:start;margin-top:12px}
-  #intro .row .hide{display:none}
 }
-@media(max-width:520px){#intro .row{grid-template-columns:1fr 1fr}}
 /* ===== hierarchy system ===== */
 .top{display:flex;justify-content:space-between;align-items:center}
 .nav{display:flex;align-items:center;gap:clamp(16px,2.2vw,32px)}
@@ -451,23 +447,13 @@ body:not(.solid) .top .nav a.ct{background:#fff;color:var(--ink)}
 </head>
 <body>
 
-<div id="intro" class="wrap" aria-label="Presentación">
-  <div class="cols g4 wrap" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="row g4 mono">
-    <span>RB — Portfolio 2026</span>
-    <span class="hide">Diseño gráfico</span>
-    <span class="hide">Buenos Aires, AR</span>
+<div id="intro" aria-label="Presentación">
+  <div class="vh-in">
+    <p class="vh-k"><span class="tag red" id="i-tag">Diseñadora gráfica</span></p>
+    <p class="vh-n" aria-label="Rocío Baldassarre">Rocío<br>Baldassarre<i>.</i></p>
+    <p class="vh-t" id="i-ln">Branding · Editorial · Web y UX — Buenos Aires</p>
   </div>
-  <div class="mid chips mono" id="ichips" aria-hidden="true"></div>
-  <div class="who g4">
-    <h1 class="xl" id="i-name">Rocío<br>Baldassarre</h1>
-    <div id="pct" aria-live="off">0<sup>%</sup></div>
-  </div>
-  <div class="bar"><i id="ibar"></i></div>
-  <div class="ifoot mono">
-    <span class="soft">Cargando portfolio</span>
-    <button type="button" id="skip" class="hit">Saltar →</button>
-  </div>
+  <button type="button" id="skip" class="hit">Saltar →</button>
 </div>
 
 <header class="top wrap">
@@ -502,7 +488,7 @@ body:not(.solid) .top .nav a.ct{background:#fff;color:var(--ink)}
 
 <div class="dark">
 <section id="contacto" class="pc" aria-label="Contacto">
-  <div class="pc-h"><span>Contacto</span><span>Buenos Aires</span></div>
+  <div class="pc-h"><span>Contacto</span></div>
   <p class="big">¿Tenés un proyecto en mente? <span class="r" id="ct-t">Hablemos.</span></p>
   <div class="cbt">
     <a id="ct-wa" class="hit wa" href="https://wa.me/5491173149735" target="_blank" rel="noopener">Escribime por WhatsApp ↗</a>
@@ -563,12 +549,25 @@ const done=()=>{if(intro.classList.contains('out'))return;intro.classList.add('o
 if(seen){intro.classList.add('gone');requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')))}
 else{
   document.body.classList.add('lock');
-  const words=['Branding','Editorial','Afiches','Tipografía','Identidad','Key visuals','Redes sociales'],kinds=['k','r','w','g'];
-  $('#ichips').innerHTML=words.map((w,i)=>`<span class="${kinds[i%4]} chip" style="left:${18+i*9}%;top:${18+i*8}%;animation-delay:${.25+i*.16}s">${w}</span>`).join('');
-  const pct=$('#pct'),bar=$('#ibar'),T=still?0:1900,t0=performance.now();
-  const tick=now=>{const k=Math.min(1,(now-t0)/(T||1));const v=Math.round(100*(1-(1-k)**3));pct.firstChild.nodeValue=pad(v).padStart(3,'0');bar.style.width=v+'%';
-    if(k<1)requestAnimationFrame(tick);else setTimeout(done,still?0:650)};
-  requestAnimationFrame(tick);
+  if(still)setTimeout(done,0);else{
+    /* type the name letter by letter; the cursor ends up becoming the red period */
+    const h=intro.querySelector('.vh-n'),dot=h.querySelector('i'),ls=[];
+    [...h.childNodes].forEach(n=>{if(n.nodeType!==3)return;const f=document.createDocumentFragment();
+      [...n.textContent].forEach(c=>{const e=document.createElement('span');e.textContent=c;e.setAttribute('aria-hidden','true');ls.push(e);f.append(e)});n.replaceWith(f)});
+    const wait=ms=>new Promise(r=>setTimeout(r,ms));
+    (async()=>{
+      await Promise.race([document.fonts.load('400 100px "Serial B Blur"'),wait(1200)]);
+      ls[0].classList.add('pre');await wait(300);ls[0].classList.remove('pre');
+      for(let i=0;i<ls.length;i++){
+        if(intro.classList.contains('out'))return;
+        ls[i-1]?.classList.remove('cur','blink');ls[i].classList.add('on','cur');
+        if(i===4){ls[i].classList.add('blink');await wait(240)}else await wait(48+[12,32,0,24,6][i%5]);
+      }
+      const last=ls[ls.length-1];last.classList.add('blink');await wait(360);
+      last.classList.remove('cur','blink');dot.classList.add('on');intro.classList.add('typed');
+      await wait(750);done();
+    })();
+  }
   $('#skip').addEventListener('click',done);
   addEventListener('keydown',e=>{if(!intro.classList.contains('out')&&['Enter','Escape',' '].includes(e.key)){e.preventDefault();done()}});
 }
@@ -598,7 +597,8 @@ const load=async f=>{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw ne
 let base=[],site={};
 const setT=(sel,v)=>{const el=$(sel);if(el&&v)el.textContent=v};
 const apply=()=>{const S=site;
-  if(S.nombre){const [a,...b]=S.nombre.trim().split(/\s+/);const h=$('#i-name');h.textContent=a;if(b.length){h.append(document.createElement('br'),b.join(' '))}
+  if(S.etiqueta_inicio)$('#i-tag').textContent=S.etiqueta_inicio;
+  if(S.nombre){const [a,...b]=S.nombre.trim().split(/\s+/);
     setT('#f-big',b.length?b[b.length-1]:a)}
   setT('#h-tag',S.etiqueta_inicio);
   if(false){const ln=$('#h-ln');ln.textContent='';const u=document.createElement('span');u.className='ul';u.textContent=S.frase_subrayada;
