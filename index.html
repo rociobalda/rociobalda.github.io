@@ -392,19 +392,16 @@ body:not(.solid) .top .nav a.ct{background:#fff;color:var(--ink)}
 /* project cards */
 .px .px-top{padding-left:clamp(12px,2.4vw,36px);padding-right:clamp(12px,2.4vw,36px)}
 @media(max-width:700px){.px .px-top{padding-left:14px;padding-right:14px}}
-.gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,64px) clamp(14px,2vw,28px);padding:0 clamp(12px,2.4vw,36px)}
+.gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 14px;padding:0 clamp(12px,2.4vw,36px)}
 .gc{display:block;color:var(--ink);text-decoration:none}
-.gc:first-child{grid-column:1/-1}
 .gc-m{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--cell)}
-.gc:first-child .gc-m{aspect-ratio:2/1}
-.gc:last-child:nth-child(even){grid-column:1/-1}.gc:last-child:nth-child(even) .gc-m{aspect-ratio:2/1}
 .gc-m img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.gc-t{display:flex;align-items:baseline;gap:16px;padding:16px 0 0}
-.gc-t i{font:400 11px/1 var(--mono);font-style:normal;color:var(--red)}
-.gc-t b{font:400 clamp(21px,2.1vw,34px)/1.1 var(--serif);letter-spacing:-.01em;transition:color .2s}
-.gc-t em{margin-left:auto;text-align:right;font:500 10px/1.4 var(--sans);font-style:normal;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.gc-t{display:block;padding:12px 0 0}
+.gc-t i{display:block;margin-bottom:8px;font:400 11px/1 var(--mono);font-style:normal;color:var(--red)}
+.gc-t b{display:block;font:400 clamp(15px,1.4vw,21px)/1.15 var(--serif);letter-spacing:-.01em;transition:color .2s}
+.gc-t em{display:block;margin-top:6px;font:500 9px/1.4 var(--sans);font-style:normal;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
 @media(hover:hover){.gc:hover img{transform:scale(1.03)}.gc:hover b{color:var(--red)}}
-@media(max-width:700px){.gr{grid-template-columns:1fr;gap:34px;padding:0 14px}.gc:first-child .gc-m,.gc:last-child:nth-child(even) .gc-m{aspect-ratio:4/3}.gc-t{flex-wrap:wrap;gap:8px 12px}.gc-t em{width:100%;margin:0;text-align:left;padding-left:26px}}
+@media(max-width:900px){.gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px;padding:0 14px}.gc-t i{display:none}.gc-t em{font-size:8px}}
 
 /* blur type for names */
 .ls{font:400 clamp(26px,2.6vw,44px)/1 var(--serif);letter-spacing:-.01em;text-transform:none}
@@ -446,6 +443,7 @@ body:not(.solid) .top .nav a.ct{background:#fff;color:var(--ink)}
 .sheet.even>video{width:min(100%,1000px)}
 .sheet.sab{width:min(var(--pw),1200px)}
 .sab-r{display:flex;align-items:flex-start}
+.sab-h{font:500 11px/1.4 var(--mono);letter-spacing:.24em;text-transform:uppercase;margin:0;padding:44px 0 14px;display:flex;align-items:center;gap:12px}.sab-h:before{content:'';width:8px;height:8px;background:var(--red)}.sab-h:first-child{padding-top:0}
 .sab-r>.rel{flex:1 1 0;min-width:0}.sab-r .rel img{flex:none!important;width:100%}
 .sab-r img{display:block;flex:1 1 0;min-width:0;width:0;height:auto;max-height:none;margin:0;background:var(--cell)}
 .sab-r video{display:block;flex:1 1 0;min-width:0;width:0;height:auto;margin:0;background:var(--cell)}
@@ -681,7 +679,7 @@ const animAbout=()=>{const els=document.querySelectorAll('.ps>*,.pc .big,.cbt,.p
 const P=$('#proj'),strip=$('#strip');let lastFocus=null;
 const vis=()=>works.map((w,i)=>i).filter(i=>scope==='Todos'||works[i].c===scope);
 /* heavy GIFs are served as video (same frames, a fraction of the weight); the GIF stays as the fallback */
-const VID={"img/w11_5.jpg":["vid/w11_5.mp4",2000,1214],"img/w0_7.gif":["vid/w0_7.mp4",1000,562],"img/w0_24.gif":["vid/w0_24.mp4",1000,562],"img/w10_1c.gif":["vid/w10_1c.mp4",1400,874],"img/w10_3w.gif":["vid/w10_3w.mp4",1400,788],"img/w10_3s.gif":["vid/w10_3s.mp4",456,570],"img/w10_4g.gif":["vid/w10_4g.mp4",1400,874],"img/Construccion del logo S (1).gif":["vid/construccion-del-logo-s-1.mp4",1280,672],"img/Stoppello Catalogo pasando paginas 1920x1080 19MB.gif":["vid/stoppello-catalogo-pasando-paginas-1920x1080-19mb.mp4",1920,1080]};
+const VID={"img/w11_6.jpg":["vid/w11_6.mp4",2000,1286],"img/w11_5.jpg":["vid/w11_5.mp4",2000,1214],"img/w0_7.gif":["vid/w0_7.mp4",1000,562],"img/w0_24.gif":["vid/w0_24.mp4",1000,562],"img/w10_1c.gif":["vid/w10_1c.mp4",1400,874],"img/w10_3w.gif":["vid/w10_3w.mp4",1400,788],"img/w10_3s.gif":["vid/w10_3s.mp4",456,570],"img/w10_4g.gif":["vid/w10_4g.mp4",1400,874],"img/Construccion del logo S (1).gif":["vid/construccion-del-logo-s-1.mp4",1280,672],"img/Stoppello Catalogo pasando paginas 1920x1080 19MB.gif":["vid/stoppello-catalogo-pasando-paginas-1920x1080-19mb.mp4",1920,1080]};
 let vio;
 const toVideo=()=>{vio?.disconnect();
   vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(!e.isIntersecting){v.pause();return}
@@ -702,12 +700,12 @@ const openP=(i,sc)=>{
   $('#p-link .box').textContent=/behance\.net/.test(w.u||'')?'Ver en Behance ↗':/clarin\.com/.test(w.u||'')?'Ver la nota en Clarín ↗':/figma\.com/.test(w.u||'')?'Probá el prototipo ↗':'Ver proyecto ↗';
   {const fg=ok&&/figma\.com\/proto/.test(w.u);$('#p-link').classList.toggle('proto',fg);$('#p-cta').hidden=!fg;if(fg)$('#p-cta-a').href=w.u}
   strip.classList.toggle('even',/MNAD/.test(w.t));
-  const SAB={'Redes sociales':[['w11_0.jpg'],['w11_1.jpg'],['w11_2.jpg'],['w11_3.jpg'],['w11_4.jpg'],['w11_5.jpg']],'Novedades · Identidad':[['w10_1c.gif'],['w10_0f.jpg','w10_0.jpg'],['w10_4g.gif'],['w10_2.jpg','w10_3w.gif'],['w10_5.jpg'],['w10_6n.jpg','w10_3s.gif'],['w10_7c.jpg','w10_16.jpg'],['w10_9g.jpg','w10_9b.jpg'],['w10_10b.jpg'],['w10_15c.jpg'],['w10_15d.jpg'],['w10_14f.jpg','w10_14b.jpg'],['w10_14c.jpg','w10_14d.jpg'],['w10_14e.jpg'],['w10_12b.jpg']]}[w.t];
+  const SAB={'Redes sociales':['Baires IT · Multipoint',['w11_0.jpg'],['w11_1.jpg'],['w11_6.jpg'],['w11_2.jpg'],['w11_3.jpg'],['w11_4.jpg'],['w11_5.jpg'],'Vesper Casa de Café',['w12_2.jpg'],['w12_3.jpg'],['w12_4.jpg']],'Novedades · Identidad':[['w10_1c.gif'],['w10_0f.jpg','w10_0.jpg'],['w10_4g.gif'],['w10_2.jpg','w10_3w.gif'],['w10_5.jpg'],['w10_6n.jpg','w10_3s.gif'],['w10_7c.jpg','w10_16.jpg'],['w10_9g.jpg','w10_9b.jpg'],['w10_10b.jpg'],['w10_15c.jpg'],['w10_15d.jpg'],['w10_14f.jpg','w10_14b.jpg'],['w10_14c.jpg','w10_14d.jpg'],['w10_14e.jpg'],['w10_12b.jpg']]}[w.t];
   strip.classList.toggle('sab',!!SAB);
   if(SAB){const fn=x=>x.split('/').pop(),used=new Set(),im=(x,j)=>`<img src="${esc(x)}" alt="${esc(w.t)}, imagen ${j+1}" loading="${j<4?'eager':'lazy'}">`;
-    const rows=SAB.map(r=>r.map(n=>w.imgs.find(x=>fn(x)===n)).filter(Boolean)).filter(r=>r.length);rows.forEach(r=>r.forEach(x=>used.add(x)));
+    const rows=SAB.map(r=>typeof r==='string'?r:r.map(n=>w.imgs.find(x=>fn(x)===n)).filter(Boolean)).filter(r=>r.length);rows.forEach(r=>typeof r==='string'||r.forEach(x=>used.add(x)));
     w.imgs.filter(x=>!used.has(x)).forEach(x=>rows.push([x]));let k=0;
-    strip.innerHTML=rows.map(r=>`<div class="sab-r">${r.map(x=>im(x,k++)).join('')}</div>`).join('');
+    strip.innerHTML=rows.map(r=>typeof r==='string'?`<h3 class="sab-h">${esc(r)}</h3>`:`<div class="sab-r">${r.map(x=>im(x,k++)).join('')}</div>`).join('');
     strip.querySelectorAll('.sab-r img').forEach(g=>{const f=()=>{if(g.naturalWidth)g.style.flex=(g.naturalWidth/g.naturalHeight)+' 1 0'};g.complete?f():g.addEventListener('load',f)})}
   else strip.innerHTML=w.imgs.map((s,j)=>`<img src="${esc(s)}" alt="${esc(w.t)}, imagen ${j+1}" loading="${j<3?'eager':'lazy'}">`).join('');
   toVideo();

@@ -152,7 +152,7 @@
       "disciplinas": "Diseño gráfico",
       "herramientas": "Illustrator, Photoshop",
       "link": "https://www.behance.net/gallery/216916875/Inmobiliaria-Stopello-Branding",
-      "portada_inicio": "img/card_5.jpg"
+      "portada_inicio": "img/card_5b.jpg"
     },
     {
       "titulo": "Casa Rafael",
@@ -172,13 +172,13 @@
       ],
       "scroll_desktop": "img/s8_desk.jpg",
       "scroll_mobile": "img/s8_mob.jpg",
-      "portada_inicio": "img/card_6.jpg"
+      "portada_inicio": "img/card_6b.jpg"
     },
     {
       "titulo": "Redes sociales",
       "categoria": "Redes sociales",
       "fecha": "",
-      "descripcion": "Piezas para redes sociales que hice en el equipo de marketing de Multipoint: Cyber Monday con el Hada del Ahorro, Black Friday y lanzamientos de producto.",
+      "descripcion": "Piezas para redes sociales de distintas marcas: Baires IT y Multipoint, en cuyo equipo de marketing trabajé, y Vesper Casa de Café.",
       "bajada": "Campañas y lanzamientos para redes.",
       "disciplinas": "Diseño para redes sociales",
       "herramientas": "",
@@ -187,12 +187,16 @@
       "imagenes": [
         "img/w11_0.jpg",
         "img/w11_1.jpg",
+        "img/w11_6.jpg",
         "img/w11_2.jpg",
         "img/w11_3.jpg",
         "img/w11_4.jpg",
-        "img/w11_5.jpg"
+        "img/w11_5.jpg",
+        "img/w12_2.jpg",
+        "img/w12_3.jpg",
+        "img/w12_4.jpg"
       ],
-      "portada_inicio": "img/card_7.jpg"
+      "portada_inicio": "img/card_10.jpg"
     }
   ]
 }
