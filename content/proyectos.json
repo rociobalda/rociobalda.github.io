@@ -173,6 +173,26 @@
       "scroll_desktop": "img/s8_desk.jpg",
       "scroll_mobile": "img/s8_mob.jpg",
       "portada_inicio": "img/card_6.jpg"
+    },
+    {
+      "titulo": "Redes sociales",
+      "categoria": "Redes sociales",
+      "fecha": "",
+      "descripcion": "Piezas para redes sociales que hice en el equipo de marketing de Multipoint: Cyber Monday con el Hada del Ahorro, Black Friday y lanzamientos de producto.",
+      "bajada": "Campañas y lanzamientos para redes.",
+      "disciplinas": "Diseño para redes sociales",
+      "herramientas": "",
+      "link": "",
+      "portada": "img/w11_0.jpg",
+      "imagenes": [
+        "img/w11_0.jpg",
+        "img/w11_1.jpg",
+        "img/w11_2.jpg",
+        "img/w11_3.jpg",
+        "img/w11_4.jpg",
+        "img/w11_5.jpg"
+      ],
+      "portada_inicio": "img/card_7.jpg"
     }
   ]
 }
