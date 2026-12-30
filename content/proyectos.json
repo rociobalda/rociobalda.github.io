@@ -76,7 +76,7 @@
       "titulo": "Portadas para Clarín",
       "categoria": "Ilustración editorial",
       "fecha": "2026",
-      "descripcion": "Ilustraciones de portada para notas de Clarín, pensadas para web, mobile y newsletter: la guía de las elecciones en España y la serie «Los secretos de los nazis en la Argentina».",
+      "descripcion": "Ilustraciones de portada para notas de Clarín, pensadas para web, mobile y newsletter: la guía de las elecciones en España, la serie «Los secretos de los nazis en la Argentina» y las notas más leídas de Buena Vida.",
       "bajada": "Ilustraciones de portada para notas de Clarín.",
       "disciplinas": "",
       "herramientas": "",
@@ -85,7 +85,9 @@
       "imagenes": [
         "img/w7_0.jpg",
         "img/w7_1.jpg",
-        "img/w7_2.jpg"
+        "img/w7_2.jpg",
+        "img/w7_3.jpg",
+        "img/w7_4.jpg"
       ],
       "portada_inicio": "img/card_2.jpg"
     },
